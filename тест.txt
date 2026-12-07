@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="7Б" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b2419" />
+  <title>7Б Домашнее задание</title>
+  <link id="appFavicon" rel="icon" type="image/png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
+  <style>
+    :root {
+      --bg-base: #18191c;
+      --bg-glow-1: rgba(212, 212, 216, 0.14);
+      --bg-glow-2: rgba(113, 113, 122, 0.14);
+      --glass-panel: rgba(39, 41, 46, 0.72);
+      --glass-card: rgba(52, 55, 62, 0.76);
+      --glass-card-hover: rgba(68, 72, 81, 0.88);
+      --glass-inset: rgba(24, 26, 30, 0.62);
+      --glass-chrome: rgba(27, 29, 34, 0.84);
+      --line-subtle: rgba(255, 255, 255, 0.12);
+      --line-glass: rgba(228, 228, 231, 0.24);
+      --line-bright: rgba(255, 255, 255, 0.48);
+      --liquid-rim:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+        inset 0 -1.5px 1px rgba(255, 255, 255, 0.10),
+        inset 1.5px 0 2px rgba(212, 212, 216, 0.14),
+        inset -1.5px 0 2px rgba(161, 161, 170, 0.14);
+      --liquid-glow:
+        0 18px 42px rgba(0, 0, 0, 0.42),
+        0 2px 12px rgba(228, 228, 231, 0.08),
+        var(--liquid-rim);
+      --text-primary: #f4f4f5;
+      --text-secondary: rgba(228, 228, 231, 0.88);
+      --text-muted: rgba(161, 161, 170, 0.78);
+      --chrome-text: #f4f4f5;
+      --chrome-muted: rgba(212, 212, 216, 0.76);
+      --chrome-surface: rgba(255, 255, 255, 0.10);
+      --chrome-surface-hover: rgba(255, 255, 255, 0.18);
+      --chrome-line: rgba(228, 228, 231, 0.22);
+      --accent: #71717a;
+      --accent-hover: #8e8e98;
+      --accent-soft: rgba(212, 212, 216, 0.16);
+      --accent-border: rgba(228, 228, 231, 0.42);
+      --accent-text: #e4e4e7;
+      --ok-bg: rgba(161, 161, 170, 0.20);
+      --ok-line: rgba(212, 212, 216, 0.40);
+      --ok-text: #e4e4e7;
+      --err-bg: rgba(113, 113, 122, 0.24);
+      --err-line: rgba(212, 212, 216, 0.42);
+      --err-text: #f4f4f5;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 9999px;
+    }
+
+    body[data-theme="glass"] {
+      --bg-base: #18191c;
+      --bg-glow-1: rgba(212, 212, 216, 0.14);
+      --bg-glow-2: rgba(113, 113, 122, 0.14);
+      --glass-panel: rgba(39, 41, 46, 0.72);
+      --glass-card: rgba(52, 55, 62, 0.76);
+      --glass-card-hover: rgba(68, 72, 81, 0.88);
+      --glass-inset: rgba(24, 26, 30, 0.62);
+      --glass-chrome: rgba(27, 29, 34, 0.84);
+      --line-subtle: rgba(255, 255, 255, 0.12);
+      --line-glass: rgba(228, 228, 231, 0.24);
+      --line-bright: rgba(255, 255, 255, 0.48);
+      --text-primary: #f4f4f5;
+      --text-secondary: rgba(228, 228, 231, 0.88);
+      --text-muted: rgba(161, 161, 170, 0.78);
+      --chrome-text: #f4f4f5;
+      --chrome-muted: rgba(212, 212, 216, 0.76);
+      --chrome-surface: rgba(255, 255, 255, 0.10);
+      --chrome-surface-hover: rgba(255, 255, 255, 0.18);
+      --chrome-line: rgba(228, 228, 231, 0.22);
+      --accent: #71717a;
+      --accent-hover: #8e8e98;
+      --accent-soft: rgba(212, 212, 216, 0.16);
+      --accent-border: rgba(228, 228, 231, 0.42);
+      --accent-text: #e4e4e7;
+    }
+
+    body[data-theme="newyear-palette"] {
+      --bg-base: #092116;
+      --bg-glow-1: rgba(34, 197, 94, 0.28);
+      --bg-glow-2: rgba(239, 68, 68, 0.24);
+      --glass-panel: rgba(15, 46, 31, 0.72);
+      --glass-card: rgba(22, 62, 42, 0.76);
+      --glass-card-hover: rgba(30, 80, 54, 0.88);
+      --glass-inset: rgba(8, 28, 19, 0.64);
+      --glass-chrome: rgba(10, 34, 23, 0.84);
+      --line-subtle: rgba(255, 255, 255, 0.16);
+      --line-glass: rgba(254, 240, 138, 0.34);
+      --line-bright: rgba(255, 255, 255, 0.68);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.90);
+      --text-muted: rgba(254, 249, 195, 0.76);
+      --chrome-text: #ffffff;
+      --chrome-muted: rgba(255, 255, 255, 0.80);
+      --chrome-surface: rgba(255, 255, 255, 0.14);
+      --chrome-surface-hover: rgba(255, 255, 255, 0.24);
+      --chrome-line: rgba(254, 240, 138, 0.36);
+      --accent: #dc2626;
+      --accent-hover: #ef4444;
+      --accent-soft: rgba(250, 204, 21, 0.20);
+      --accent-border: rgba(250, 204, 21, 0.62);
+      --accent-text: #fde047;
+      --ok-bg: rgba(34, 197, 94, 0.24);
+      --ok-line: rgba(134, 239, 172, 0.50);
+      --ok-text: #bbf7d0;
+      --err-bg: rgba(220, 38, 38, 0.28);
+      --err-line: rgba(254, 202, 202, 0.50);
+      --err-text: #fecaca;
+    }
+
+    body[data-theme="energy"] {
+      --bg-base: #06132b;
+      --bg-glow-1: rgba(250, 204, 21, 0.26);
+      --bg-glow-2: rgba(239, 68, 68, 0.28);
+      --glass-panel: rgba(12, 28, 62, 0.76);
+      --glass-card: rgba(18, 40, 84, 0.80);
+      --glass-card-hover: rgba(26, 54, 108, 0.90);
+      --glass-inset: rgba(5, 15, 38, 0.68);
+      --glass-chrome: rgba(7, 19, 46, 0.88);
+      --line-subtle: rgba(250, 204, 21, 0.18);
+      --line-glass: rgba(250, 204, 21, 0.36);
+      --line-bright: rgba(248, 113, 113, 0.72);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(254, 249, 195, 0.92);
+      --text-muted: rgba(191, 219, 254, 0.76);
+      --chrome-text: #ffffff;
+      --chrome-muted: rgba(254, 240, 138, 0.82);
+      --chrome-surface: rgba(255, 255, 255, 0.11);
+      --chrome-surface-hover: rgba(250, 204, 21, 0.22);
+      --chrome-line: rgba(250, 204, 21, 0.36);
+      --accent: #e11d48;
+      --accent-hover: #f43f5e;
+      --accent-soft: rgba(250, 204, 21, 0.22);
+      --accent-border: rgba(250, 204, 21, 0.68);
+      --accent-text: #facc15;
+      --ok-bg: rgba(250, 204, 21, 0.20);
+      --ok-line: rgba(250, 204, 21, 0.48);
+      --ok-text: #fde047;
+      --err-bg: rgba(225, 29, 72, 0.28);
+      --err-line: rgba(254, 205, 211, 0.52);
+      --err-text: #ffe4e6;
+    }
+
+    body[data-theme="light-glass"] {
+      --bg-base: #d6e0ee;
+      --bg-glow-1: rgba(37, 99, 235, 0.18);
+      --bg-glow-2: rgba(219, 39, 119, 0.12);
+      --glass-panel: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.90);
+      --glass-card-hover: rgba(255, 255, 255, 0.98);
+      --glass-inset: rgba(226, 232, 240, 0.80);
+      --glass-chrome: rgba(248, 250, 252, 0.88);
+      --line-subtle: rgba(15, 23, 42, 0.12);
+      --line-glass: rgba(15, 23, 42, 0.18);
+      --line-bright: rgba(255, 255, 255, 0.98);
+      --text-primary: #0f172a;
+      --text-secondary: #1e293b;
+      --text-muted: #475569;
+      --chrome-text: #0f172a;
+      --chrome-muted: #475569;
+      --chrome-surface: rgba(15, 23, 42, 0.07);
+      --chrome-surface-hover: rgba(15, 23, 42, 0.13);
+      --chrome-line: rgba(15, 23, 42, 0.16);
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --accent-soft: rgba(0, 122, 255, 0.16);
+      --accent-border: rgba(0, 122, 255, 0.42);
+      --accent-text: #0055b3;
+      --ok-bg: rgba(22, 163, 74, 0.16);
+      --ok-line: rgba(22, 163, 74, 0.36);
+      --ok-text: #166534;
+      --err-bg: rgba(220, 38, 38, 0.16);
+      --err-line: rgba(220, 38, 38, 0.36);
+      --err-text: #991b1b;
+    }
+
+    body[data-theme="frost"] {
+      --bg-base: #061833;
+      --bg-glow-1: rgba(56, 189, 248, 0.26);
+      --bg-glow-2: rgba(244, 114, 182, 0.14);
+      --glass-panel: rgba(14, 38, 78, 0.68);
+      --glass-card: rgba(20, 52, 104, 0.72);
+      --glass-card-hover: rgba(28, 68, 134, 0.85);
+      --glass-inset: rgba(7, 24, 54, 0.60);
+      --glass-chrome: rgba(8, 26, 58, 0.80);
+      --line-subtle: rgba(186, 230, 253, 0.16);
+      --line-glass: rgba(224, 242, 254, 0.34);
+      --line-bright: rgba(255, 255, 255, 0.56);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(224, 242, 254, 0.88);
+      --text-muted: rgba(186, 230, 253, 0.72);
+      --accent: #38bdf8;
+      --accent-hover: #5ac8fa;
+      --accent-soft: rgba(56, 189, 248, 0.24);
+      --accent-border: rgba(125, 211, 252, 0.52);
+      --accent-text: #7dd3fc;
+    }
+
+    body[data-theme="y2010s"] {
+      --bg-base: #16092b;
+      --bg-glow-1: rgba(255, 0, 170, 0.26);
+      --bg-glow-2: rgba(56, 189, 248, 0.20);
+      --glass-panel: rgba(42, 18, 78, 0.70);
+      --glass-card: rgba(58, 26, 108, 0.74);
+      --glass-card-hover: rgba(76, 36, 138, 0.86);
+      --glass-inset: rgba(24, 10, 46, 0.62);
+      --glass-chrome: rgba(24, 10, 46, 0.82);
+      --line-subtle: rgba(255, 130, 215, 0.22);
+      --line-glass: rgba(255, 185, 235, 0.42);
+      --line-bright: rgba(255, 255, 255, 0.60);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(250, 245, 255, 0.88);
+      --text-muted: rgba(233, 213, 255, 0.74);
+      --accent: #ff00aa;
+      --accent-hover: #ff3bc0;
+      --accent-soft: rgba(255, 0, 170, 0.25);
+      --accent-border: rgba(255, 130, 215, 0.56);
+      --accent-text: #f5d0fe;
+    }
+
+    body[data-theme="tiktok"] {
+      --bg-base: #07080c;
+      --bg-glow-1: rgba(37, 244, 238, 0.22);
+      --bg-glow-2: rgba(254, 44, 85, 0.22);
+      --glass-panel: rgba(22, 25, 34, 0.70);
+      --glass-card: rgba(32, 36, 48, 0.74);
+      --glass-card-hover: rgba(44, 49, 64, 0.86);
+      --glass-inset: rgba(12, 14, 20, 0.62);
+      --glass-chrome: rgba(10, 12, 17, 0.82);
+      --line-subtle: rgba(255, 255, 255, 0.15);
+      --line-glass: rgba(255, 255, 255, 0.32);
+      --line-bright: rgba(255, 255, 255, 0.56);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(248, 250, 252, 0.88);
+      --text-muted: rgba(203, 213, 225, 0.72);
+      --accent: #fe2c55;
+      --accent-hover: #ff4d70;
+      --accent-soft: rgba(37, 244, 238, 0.18);
+      --accent-border: rgba(37, 244, 238, 0.52);
+      --accent-text: #25f4ee;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; touch-action: pan-x pan-y; }
+
+    body {
+      margin: 0; min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px; line-height: 1.48; letter-spacing: -0.012em; color: var(--text-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--bg-glow-1), transparent 46%),
+        radial-gradient(circle at 84% 22%, var(--bg-glow-2), transparent 50%),
+        radial-gradient(circle at 50% 88%, rgba(255, 214, 10, 0.11), transparent 52%);
+      background-attachment: fixed; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)); overflow-x: clip;
+      position: relative; transition: background-color 0.25s ease, color 0.2s ease;
+    }
+
+    .sr-file-input {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+    }
+
+    .party-layer {
+      position: fixed; inset: 0; z-index: 95; pointer-events: none; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.14), rgba(239, 68, 68, 0.16) 45%, rgba(56, 189, 248, 0.14) 80%, transparent 100%);
+      animation: partyBgPulse 1.6s ease-in-out infinite alternate;
+    }
+    .party-beam {
+      position: absolute; top: -25%; width: 10px; height: 150%; border-radius: 999px;
+      transform-origin: top center; opacity: 0.85;
+      filter: blur(1px);
+    }
+    .party-beam.b1 { left: 10%; background: linear-gradient(180deg, #ff00aa, rgba(255, 0, 170, 0)); box-shadow: 0 0 22px #ff00aa; animation: laserSweepA 2.2s ease-in-out infinite alternate; }
+    .party-beam.b2 { left: 30%; background: linear-gradient(180deg, #25f4ee, rgba(37, 244, 238, 0)); box-shadow: 0 0 22px #25f4ee; animation: laserSweepB 1.8s ease-in-out infinite alternate; }
+    .party-beam.b3 { left: 50%; background: linear-gradient(180deg, #facc15, rgba(250, 204, 21, 0)); box-shadow: 0 0 24px #facc15; animation: laserSweepA 2.6s ease-in-out infinite alternate-reverse; }
+    .party-beam.b4 { left: 70%; background: linear-gradient(180deg, #ef4444, rgba(239, 68, 68, 0)); box-shadow: 0 0 22px #ef4444; animation: laserSweepB 2.1s ease-in-out infinite alternate-reverse; }
+    .party-beam.b5 { left: 90%; background: linear-gradient(180deg, #22c55e, rgba(34, 197, 94, 0)); box-shadow: 0 0 22px #22c55e; animation: laserSweepA 1.9s ease-in-out infinite alternate; }
+
+    .party-orb {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      filter: blur(36px); opacity: 0.55; animation: orbFloat 3s ease-in-out infinite alternate;
+    }
+    .party-orb.o1 { top: 12%; left: 14%; background: #ff00aa; }
+    .party-orb.o2 { top: 22%; right: 12%; background: #25f4ee; animation-delay: -1s; }
+    .party-orb.o3 { bottom: 18%; left: 25%; background: #facc15; animation-delay: -1.7s; }
+    .party-orb.o4 { bottom: 20%; right: 20%; background: #ef4444; animation-delay: -2.3s; }
+
+    body.party-strobe .party-layer {
+      animation: partyStrobeFlash 0.36s steps(2, end) infinite;
+    }
+
+    @keyframes partyBgPulse {
+      0% { filter: hue-rotate(0deg) saturate(1.2); }
+      100% { filter: hue-rotate(140deg) saturate(1.6); }
+    }
+    @keyframes partyStrobeFlash {
+      0% { background: rgba(250, 204, 21, 0.24); filter: hue-rotate(0deg); }
+      50% { background: rgba(239, 68, 68, 0.26); filter: hue-rotate(180deg); }
+      100% { background: rgba(37, 244, 238, 0.24); filter: hue-rotate(360deg); }
+    }
+    @keyframes laserSweepA {
+      0% { transform: rotate(-38deg); }
+      100% { transform: rotate(38deg); }
+    }
+    @keyframes laserSweepB {
+      0% { transform: rotate(34deg); }
+      100% { transform: rotate(-34deg); }
+    }
+    @keyframes orbFloat {
+      0% { transform: scale(0.85) translate(0, 0); }
+      100% { transform: scale(1.25) translate(16px, -14px); }
+    }
+
+    .admin-modal {
+      position: fixed; inset: 0; z-index: 130; background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .admin-modal-card {
+      width: 100%; max-width: 440px; border-radius: var(--radius-xl);
+      background: var(--glass-panel); border: 0.75px solid var(--line-bright);
+      box-shadow: var(--liquid-glow); padding: 20px;
+      display: flex; flex-direction: column; gap: 14px; color: var(--text-primary);
+    }
+    .admin-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 0.5px solid var(--line-subtle);
+    }
+    .admin-modal-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .admin-actions-grid { display: flex; flex-direction: column; gap: 8px; }
+
+    .tab-with-badge { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .msg-badge {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px;
+      padding: 0 5px; border-radius: var(--radius-pill); background: #ef4444; color: #ffffff;
+      font-size: 10px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.45); flex-shrink: 0;
+    }
+    .icon-btn { position: relative; }
+    .icon-btn .msg-badge { position: absolute; top: -4px; right: -4px; min-width: 14px; height: 14px; padding: 0 3px; font-size: 8.5px; }
+    .dock-item { position: relative; }
+    .dock-item .msg-badge { position: absolute; top: 4px; right: 10px; min-width: 15px; height: 15px; padding: 0 4px; font-size: 9px; }
+
+    .splash-overlay {
+      position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
+      background: var(--bg-base); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      opacity: 1; transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .splash-overlay.is-hiding { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-lens {
+      display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 34px;
+      border-radius: var(--radius-pill); background: var(--glass-panel); border: 1px solid var(--line-bright);
+      box-shadow: var(--liquid-glow); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%);
+    }
+    .splash-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+    .splash-ring {
+      width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--line-subtle);
+      border-top-color: var(--accent-text); animation: splashSpin 0.75s linear infinite;
+    }
+    @keyframes splashSpin { to { transform: rotate(360deg); } }
+
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+    .snowflake {
+      position: absolute; top: -16px; border-radius: 50%; background: rgba(255, 255, 255, 0.90);
+      animation: snowFall linear infinite;
+    }
+    body[data-theme="light-glass"] .snowflake { background: rgba(255, 255, 255, 0.95); box-shadow: 0 0 4px rgba(15, 23, 42, 0.16); }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -18px, 0); }
+      50% { transform: translate3d(var(--drift, 18px), 50vh, 0); }
+      100% { transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0); }
+    }
+
+    .ny-decor-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .ny-ornament {
+      position: fixed; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+      font-size: 20px; line-height: 1; opacity: 0.90; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+      animation: nyFloat 4s ease-in-out infinite alternate; user-select: none;
+    }
+    .ny-ornament.o-tl { top: 82px; left: 10px; font-size: 22px; }
+    .ny-ornament.o-tr { top: 82px; right: 10px; font-size: 22px; animation-delay: -1.1s; }
+    .ny-ornament.o-tl2 { top: 122px; left: 14px; font-size: 19px; animation-delay: -0.5s; }
+    .ny-ornament.o-tr2 { top: 122px; right: 14px; font-size: 19px; animation-delay: -1.6s; }
+    .ny-ornament.o-tl3 { top: 164px; left: 10px; font-size: 18px; animation-delay: -2.4s; }
+    .ny-ornament.o-tr3 { top: 164px; right: 10px; font-size: 18px; animation-delay: -1.9s; }
+    .ny-ornament.o-ml { top: 32%; left: 8px; font-size: 19px; animation-delay: -2.1s; }
+    .ny-ornament.o-mr { top: 38%; right: 8px; font-size: 19px; animation-delay: -3.2s; }
+    .ny-ornament.o-ml2 { top: 48%; left: 11px; font-size: 18px; animation-delay: -1.4s; }
+    .ny-ornament.o-mr2 { top: 54%; right: 11px; font-size: 18px; animation-delay: -2.5s; }
+    .ny-ornament.o-ml3 { top: 65%; left: 9px; font-size: 18px; animation-delay: -0.8s; }
+    .ny-ornament.o-mr3 { top: 70%; right: 9px; font-size: 18px; animation-delay: -2.9s; }
+    .ny-ornament.o-bl { bottom: 96px; left: 12px; font-size: 21px; animation-delay: -1.7s; }
+    .ny-ornament.o-br { bottom: 96px; right: 12px; font-size: 21px; animation-delay: -2.7s; }
+    .ny-ornament.o-bl2 { bottom: 136px; left: 15px; font-size: 18px; animation-delay: -0.9s; }
+    .ny-ornament.o-br2 { bottom: 136px; right: 15px; font-size: 18px; animation-delay: -2.2s; }
+    .ny-ornament.o-top-mid-l { top: 76px; left: 26%; font-size: 17px; animation-delay: -1.3s; }
+    .ny-ornament.o-top-mid-r { top: 76px; right: 26%; font-size: 17px; animation-delay: -2.8s; }
+
+    .ny-sparkle {
+      position: fixed; width: 8px; height: 8px; border-radius: 50%; background: #facc15;
+      box-shadow: 0 0 10px #facc15, 0 0 18px rgba(250, 204, 21, 0.75);
+      animation: nyTwinkle 2.2s ease-in-out infinite alternate;
+    }
+    .ny-sparkle.s1 { top: 130px; left: 14%; background: #ffffff; box-shadow: 0 0 10px #ffffff; }
+    .ny-sparkle.s2 { top: 150px; right: 15%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: -0.6s; }
+    .ny-sparkle.s3 { top: 58%; left: 6%; background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: -1.2s; }
+    .ny-sparkle.s4 { top: 64%; right: 6%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: -1.8s; }
+    .ny-sparkle.s5 { top: 24%; left: 20%; background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: -0.9s; }
+    .ny-sparkle.s6 { top: 28%; right: 21%; background: #ffffff; box-shadow: 0 0 10px #ffffff; animation-delay: -1.5s; }
+    .ny-sparkle.s7 { bottom: 175px; left: 18%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: -2.1s; }
+    .ny-sparkle.s8 { bottom: 185px; right: 19%; background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: -0.4s; }
+    .ny-sparkle.s9 { top: 42%; left: 15%; background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: -1.1s; }
+    .ny-sparkle.s10 { top: 46%; right: 15%; background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: -1.7s; }
+
+    @keyframes nyFloat { 0% { transform: translateY(0px) rotate(-6deg); } 100% { transform: translateY(8px) rotate(6deg); } }
+    @keyframes nyTwinkle { 0% { transform: scale(0.65); opacity: 0.35; } 100% { transform: scale(1.3); opacity: 1; } }
+
+    .ny-banner-strip {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      padding: 11px 16px; margin-bottom: 14px; border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(250, 204, 21, 0.20), rgba(239, 68, 68, 0.24));
+      border: 0.75px solid var(--line-bright); box-shadow: 0 8px 24px rgba(250, 204, 21, 0.14), var(--liquid-rim);
+      font-size: 14px; font-weight: 600; text-align: center;
+    }
+
+    .countdown-card {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.20), var(--glass-card) 50%, rgba(239, 68, 68, 0.20));
+      border: 0.75px solid var(--line-bright);
+    }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .countdown-unit {
+      display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: 5px;
+      padding: 9px 6px; min-width: 0; white-space: nowrap; border-radius: var(--radius-md);
+      background: var(--glass-inset); border: 0.5px solid var(--line-glass); box-shadow: var(--liquid-rim);
+    }
+    .countdown-value { font-size: 18px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--accent-text); }
+    .countdown-label { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+    .countdown-tz-note {
+      margin-top: 10px; font-size: 12.5px; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+
+    .ny-stickers-shelf {
+      display: flex; align-items: center; justify-content: space-around; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.14), rgba(250, 204, 21, 0.14), rgba(239, 68, 68, 0.14));
+      border: 0.5px solid var(--line-glass); font-size: 22px; line-height: 1.2; user-select: none;
+    }
+
+    .garland-wrap {
+      width: 100%; overflow: hidden; padding: 0 4px 2px; background: var(--glass-inset);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 0.5px solid var(--line-subtle);
+      border-radius: 0 0 22px 22px;
+    }
+    .garland-svg { display: block; width: 100%; height: 36px; overflow: visible; }
+    .garland-wire { fill: none; stroke: rgba(255, 255, 255, 0.65); stroke-width: 1.5; stroke-linecap: round; }
+    .bulb-socket { fill: #14532d; stroke: rgba(255, 255, 255, 0.35); stroke-width: 0.8; }
+    .bulb-lamp { transform-box: fill-box; transform-origin: center top; animation: bulbSwing 2.8s ease-in-out infinite alternate; }
+    .bulb-lamp.b-gold { fill: #facc15; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.85)); }
+    .bulb-lamp.b-ice { fill: #ffffff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)); animation-delay: -0.7s; }
+    .bulb-lamp.b-rose { fill: #ef4444; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85)); animation-delay: -1.4s; }
+    .bulb-lamp.b-mint { fill: #22c55e; filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.85)); animation-delay: -2.1s; }
+    @keyframes bulbSwing { 0% { transform: rotate(-5deg); opacity: 0.78; } 100% { transform: rotate(5deg); opacity: 1; } }
+
+    header.site-header, main.container, footer.site-footer, .bottom-dock-wrap { position: relative; z-index: 3; }
+    header.site-header {
+      position: sticky; top: 0; z-index: 40; background: var(--glass-chrome);
+      backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%);
+      border-bottom: 0.75px solid var(--line-glass); border-radius: 0 0 26px 26px;
+      box-shadow: var(--liquid-glow); overflow: hidden;
+    }
+    .bottom-dock-wrap { position: fixed; z-index: 45; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%; max-width: 860px; margin: 0 auto;
+      padding: 0 max(16px, env(safe-area-inset-left, 0px)) 0 max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .fatal-banner {
+      background: var(--err-bg); color: var(--err-text); border: 0.5px solid var(--err-line);
+      border-radius: var(--radius-md); padding: 10px 14px; margin: 12px auto 0; max-width: 860px; font-size: 13px;
+    }
+
+    .toast-banner {
+      position: fixed; top: calc(54px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+      z-index: 140; background: var(--glass-chrome); color: var(--chrome-text); border: 0.5px solid var(--line-bright);
+      backdrop-filter: blur(32px) saturate(200%); -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border-radius: var(--radius-pill); padding: 7px 14px; font-size: 12.5px; font-weight: 500;
+      box-shadow: var(--liquid-glow); pointer-events: none; max-width: 90vw; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .push-banner-stack {
+      position: fixed; top: calc(96px + env(safe-area-inset-top, 0px)); right: 14px; z-index: 150;
+      display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 28px)); pointer-events: none;
+    }
+
+    .push-banner-card {
+      pointer-events: auto; background: var(--glass-panel); color: var(--text-primary);
+      border: 1px solid var(--line-bright); border-radius: var(--radius-md); padding: 11px 14px;
+      box-shadow: var(--liquid-glow); backdrop-filter: blur(36px) saturate(200%); -webkit-backdrop-filter: blur(36px) saturate(200%);
+      display: flex; flex-direction: column; gap: 3px; cursor: pointer;
+    }
+    .push-banner-title { font-size: 12.5px; font-weight: 700; color: var(--accent-text); }
+    .push-banner-body { font-size: 13px; color: var(--text-primary); overflow-wrap: anywhere; }
+
+    .header-inner {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 8px; min-height: 48px; padding: 9px 0;
+    }
+    .brand-group { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--chrome-surface);
+      border: 0.5px solid var(--chrome-line); overflow: hidden; flex-shrink: 0; user-select: none;
+    }
+    .brand-mark-img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .brand-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--chrome-text); }
+    .mode-pill {
+      font-size: 10.5px; font-weight: 500; padding: 3px 8px; border-radius: var(--radius-pill);
+      border: 0.5px solid var(--chrome-line); background: var(--chrome-surface); color: var(--chrome-text);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .mode-pill.is-editor { background: var(--accent); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+    .header-actions {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex-wrap: wrap; width: 100%; min-width: 0;
+    }
+    .editor-code-input {
+      width: 108px; height: 28px; padding: 4px 10px !important; font-size: 12px !important;
+      border-radius: var(--radius-pill) !important; text-align: center; flex-shrink: 0;
+    }
+
+    header.site-header button, header.site-header .file-label {
+      min-height: 28px; height: 28px; padding: 4px 10px; font-size: 11.5px; border-radius: var(--radius-pill);
+    }
+
+    .icon-btn {
+      width: 28px; height: 28px; min-height: 28px; padding: 0 !important; border-radius: var(--radius-pill);
+      background: var(--chrome-surface); border: 0.5px solid var(--chrome-line); color: var(--chrome-text); flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--chrome-surface-hover); }
+    .icon-btn.active { background: var(--accent); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+    .icon-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .save-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500;
+      height: 28px; padding: 0 9px; border-radius: var(--radius-pill); border: 0.5px solid var(--ok-line);
+      background: var(--ok-bg); color: var(--ok-text); white-space: nowrap; flex-shrink: 0;
+    }
+    .save-badge.is-error { background: var(--err-bg); color: var(--err-text); border-color: var(--err-line); }
+    .save-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; flex-shrink: 0; }
+
+    main { padding: 16px 0 24px; }
+    .top-tabs { display: none !important; }
+
+    section.block {
+      background: var(--glass-panel); backdrop-filter: blur(40px) saturate(200%); -webkit-backdrop-filter: blur(40px) saturate(200%);
+      border: 0.75px solid var(--line-glass); box-shadow: var(--liquid-glow); border-radius: var(--radius-xl);
+      padding: 20px; margin-bottom: 16px; position: relative; overflow: hidden;
+    }
+
+    .block-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 0.5px solid var(--line-subtle);
+    }
+    .block-head > div { min-width: 0; flex: 1 1 220px; }
+    .block-head h1, .block-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); }
+    .subtitle { margin-top: 3px; font-size: 13px; color: var(--text-muted); }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .day-summary-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .summary-chip {
+      font-size: 12px; font-weight: 500; color: var(--text-primary); background: var(--glass-card);
+      border: 0.5px solid var(--line-glass); padding: 5px 11px; border-radius: var(--radius-pill);
+    }
+
+    .toolbar-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preset-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .preset-chip {
+      padding: 6px 12px; font-size: 12px; border-radius: var(--radius-pill);
+      background: var(--glass-card); border: 0.5px solid var(--line-glass); color: var(--text-primary);
+    }
+
+    .days-bar {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 8px;
+      margin-bottom: 16px; border-radius: var(--radius-lg); background: var(--glass-inset); border: 0.5px solid var(--line-glass);
+    }
+    .day-btn {
+      width: 100%; min-width: 0; min-height: 42px; padding: 10px 6px; border-radius: var(--radius-md); border: 0.5px solid var(--line-glass);
+      background: var(--glass-card); color: var(--text-primary); font-size: 13px; font-weight: 600;
+      line-height: 1.2; text-align: center; white-space: nowrap; hyphens: none; -webkit-hyphens: none;
+      word-break: normal; overflow-wrap: normal;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .day-btn:hover { background: var(--glass-card-hover); }
+    .day-btn.active { background: linear-gradient(135deg, var(--accent), var(--accent-hover)); border-color: var(--line-bright); color: #ffffff; }
+
+    .lesson-card {
+      background: var(--glass-card); border: 0.5px solid var(--line-glass); border-radius: var(--radius-lg);
+      padding: 14px 16px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .lesson-card.is-important {
+      border-color: #facc15;
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.25), var(--liquid-rim);
+    }
+    .lesson-card.is-done-hw { border-color: var(--ok-line); }
+    .lesson-card.is-compact { padding: 10px 12px; margin-bottom: 7px; gap: 8px; }
+    .lesson-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lesson-title { font-size: 15.5px; font-weight: 600; color: var(--text-primary); }
+    .lesson-meta-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .meta-tag {
+      font-size: 12px; font-weight: 500; color: var(--text-secondary); background: var(--glass-inset);
+      border: 0.5px solid var(--line-subtle); padding: 2px 9px; border-radius: var(--radius-pill);
+    }
+    .meta-tag.is-note { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); font-weight: 600; }
+    .meta-tag.is-important {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(250, 204, 21, 0.78);
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    .lesson-hw {
+      margin-top: 10px; padding: 10px 12px; background: var(--glass-inset);
+      border: 0.5px solid var(--line-subtle); border-radius: var(--radius-md); font-size: 14px; color: var(--text-primary);
+    }
+    .lesson-hw-top { display: flex; align-items: flex-start; gap: 10px; }
+    .lesson-hw-check { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+    .lesson-hw-label { font-weight: 600; color: var(--text-secondary); }
+    .hw-done { text-decoration: line-through; color: var(--text-muted); }
+    .lesson-actions {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      padding-top: 10px; border-top: 0.5px solid var(--line-subtle);
+    }
+
+    .inline-edit-box {
+      margin-top: 10px; padding: 12px; border-radius: var(--radius-md);
+      background: var(--glass-inset); border: 0.5px solid var(--accent-border); display: flex; flex-direction: column; gap: 8px;
+    }
+    .inline-edit-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+    .clickable-photo { cursor: zoom-in; }
+    .photos-gallery {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 8px;
+    }
+    .photo-tile {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--line-glass);
+      background: var(--glass-card);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .attach-photo {
+      width: 100%; height: 100%;
+      border-radius: 0; border: 0;
+      display: block; object-fit: cover; background: var(--glass-inset);
+    }
+    .photo-tile-remove {
+      position: absolute; top: 5px; right: 5px;
+      min-height: 24px; height: 24px; padding: 0 7px; font-size: 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.78);
+      border: 0.5px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    .photo-hint { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+    .photo-preview-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .photo-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); }
+    .photo-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+    .photo-preview-item { position: relative; border-radius: var(--radius-sm); border: 0.5px solid var(--line-glass); overflow: hidden; aspect-ratio: 1 / 1; background: var(--glass-inset); }
+    .photo-preview-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+
+    input, select, textarea {
+      padding: 8px 13px; border-radius: var(--radius-sm); border: 0.5px solid var(--line-glass);
+      background: var(--glass-inset); color: var(--text-primary); font-size: 16px; font-family: inherit; max-width: 100%; min-width: 0;
+    }
+    header.site-header input { color: var(--chrome-text); background: var(--chrome-surface); border-color: var(--chrome-line); }
+    header.site-header input::placeholder { color: var(--chrome-muted); }
+    textarea { border-radius: var(--radius-md); width: 100%; min-height: 90px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+    select option { background: #27292e; color: #f4f4f5; }
+    body[data-theme="light-glass"] select option { background: #ffffff; color: #0f172a; }
+
+    button, .file-label {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; min-height: 36px;
+      border-radius: var(--radius-sm); border: 0.5px solid rgba(255, 255, 255, 0.28);
+      background: var(--accent); color: #ffffff; font-size: 13px; font-weight: 500;
+      line-height: 1.25; text-align: center; cursor: pointer; touch-action: manipulation;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    button:hover, .file-label:hover { background: var(--accent-hover); }
+    button:active, .file-label:active { transform: scale(0.98); }
+    button.secondary, .file-label.secondary { background: var(--glass-card); border-color: var(--line-glass); color: var(--text-primary); }
+    button.secondary:hover, .file-label.secondary:hover { background: var(--glass-card-hover); }
+    header.site-header button.secondary { background: var(--chrome-surface); border-color: var(--chrome-line); color: var(--chrome-text); }
+    header.site-header button.secondary:hover { background: var(--chrome-surface-hover); }
+    button.danger { background: var(--err-bg); border-color: var(--err-line); color: var(--err-text); font-weight: 600; }
+    button.sm, .file-label.sm { padding: 6px 12px; min-height: 34px; font-size: 12px; }
+
+    .progress-box { display: flex; align-items: center; gap: 10px; min-width: 140px; }
+    .progress-track { flex: 1; min-width: 72px; height: 6px; border-radius: var(--radius-pill); background: var(--glass-inset); border: 0.5px solid var(--line-subtle); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: var(--radius-pill); background: var(--accent); transition: width 0.25s ease; }
+
+    .shop-soon-box {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 210px; padding: 32px 20px; border-radius: var(--radius-lg);
+      background: var(--glass-inset); border: 0.5px solid var(--line-glass); text-align: center;
+    }
+    .shop-soon-title {
+      font-size: 32px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-text);
+    }
+
+    .news-item {
+      background: var(--glass-card); border: 0.5px solid var(--line-glass); border-radius: var(--radius-lg);
+      padding: 13px 15px; margin-bottom: 9px; color: var(--text-primary); overflow-wrap: anywhere;
+    }
+    .news-item.is-pinned { border-color: var(--accent-border); background: var(--glass-card-hover); }
+    .pin-badge {
+      display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent-text);
+      background: var(--accent-soft); border: 0.5px solid var(--accent-border);
+      border-radius: var(--radius-pill); padding: 1px 8px; margin-bottom: 6px;
+    }
+    .news-date { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+
+    .notif-prefs-box, .settings-card {
+      background: var(--glass-inset); border: 0.5px solid var(--line-glass);
+      border-radius: var(--radius-lg); padding: 12px 14px; margin-bottom: 14px;
+    }
+    .notif-prefs-title, .settings-card-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+    .notif-prefs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+    .notif-toggle {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--glass-card); border: 0.5px solid var(--line-glass); font-size: 13px; color: var(--text-primary); cursor: pointer;
+    }
+    .notif-toggle.is-master { border-color: var(--accent-border); background: var(--glass-card-hover); font-weight: 600; }
+    .notif-toggle input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; margin: 0; flex-shrink: 0; }
+
+    .theme-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button.secondary.theme-chip.is-active, button.secondary.snow-chip.is-active {
+      background: var(--accent) !important; border-color: var(--line-bright) !important; color: #ffffff !important; font-weight: 600;
+    }
+
+    .notif-item { background: var(--glass-card); border: 0.5px solid var(--line-glass); border-radius: var(--radius-lg); padding: 11px 15px; margin-bottom: 8px; font-size: 13.5px; color: var(--text-primary); }
+    .editor-panel { margin-top: 14px; padding: 15px; background: var(--glass-inset); border: 0.5px solid var(--line-glass); border-radius: var(--radius-lg); }
+    .editor-panel-title { font-size: 13.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+    .legal-box { margin-top: 14px; padding: 13px 15px; background: var(--glass-inset); border: 0.5px solid var(--line-glass); border-radius: var(--radius-lg); font-size: 12.5px; color: var(--text-secondary); }
+    .empty-state { margin: 0; padding: 10px 2px; font-size: 14px; color: var(--text-muted); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox-inner { max-width: 94vw; max-height: 92vh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .lightbox-img { max-width: 100%; max-height: 82vh; border-radius: var(--radius-lg); border: 0.5px solid var(--line-bright); object-fit: contain; }
+    .lightbox-actions { display: flex; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+
+    footer.site-footer {
+      background: var(--glass-chrome); border-top: 0.5px solid var(--line-glass);
+      padding: 14px 0; font-size: 12.5px; color: var(--chrome-muted);
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .bottom-dock-wrap {
+      position: fixed; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 45; display: flex; justify-content: center; padding: 0 12px; pointer-events: none;
+    }
+    .dock-snowdrifts { position: relative; pointer-events: none; width: 100%; max-width: 540px; display: flex; flex-direction: column; align-items: center; }
+    .snowdrift-ridge { position: relative; width: 96%; height: 18px; margin-bottom: -8px; z-index: 2; pointer-events: none; }
+    .snowdrift-mound {
+      position: absolute; bottom: 0; border-radius: 75% 75% 18% 18% / 100% 100% 25% 25%;
+      background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f4faff 55%, #d6eafc 100%);
+    }
+    .snowdrift-mound.m1 { left: 2%; width: 24%; height: 12px; }
+    .snowdrift-mound.m2 { left: 21%; width: 31%; height: 17px; z-index: 2; }
+    .snowdrift-mound.m3 { left: 48%; width: 26%; height: 13px; }
+    .snowdrift-mound.m4 { right: 2%; width: 28%; height: 16px; }
+    .snowdrift-puff { position: absolute; bottom: 1px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffffff 0%, #eef7ff 70%, #cfe7fc 100%); }
+    .snowdrift-puff.p1 { left: 14%; width: 10px; height: 8px; }
+    .snowdrift-puff.p2 { left: 42%; width: 12px; height: 9px; }
+    .snowdrift-puff.p3 { right: 24%; width: 11px; height: 8px; }
+
+    nav.bottom-dock {
+      position: relative; z-index: 1; pointer-events: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center; gap: 4px; width: 100%; max-width: 540px; padding: 7px 6px 6px;
+      border-radius: var(--radius-pill); background: var(--glass-panel); backdrop-filter: blur(42px) saturate(210%);
+      -webkit-backdrop-filter: blur(42px) saturate(210%); border: 0.75px solid var(--line-bright); box-shadow: var(--liquid-glow);
+    }
+    .dock-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 8px 4px; border-radius: var(--radius-pill); border: 0.5px solid transparent;
+      background: transparent; box-shadow: none; color: var(--text-secondary); font-size: 10px; font-weight: 500; cursor: pointer;
+    }
+    .dock-item svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .dock-item.active { background: var(--glass-card-hover); border-color: var(--line-bright); color: var(--text-primary); font-weight: 600; }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .container {
+        max-width: 920px;
+        padding: 0 max(24px, env(safe-area-inset-left, 0px)) 0 max(24px, env(safe-area-inset-right, 0px));
+      }
+      header.site-header { border-radius: 0 0 28px 28px; }
+      .header-inner { flex-direction: row; justify-content: space-between; text-align: left; padding: 10px 0; gap: 14px; }
+      .brand-group { justify-content: flex-start; }
+      .header-actions { justify-content: flex-end; width: auto; }
+      section.block { padding: 24px 22px; }
+      .days-bar { gap: 10px; padding: 10px; }
+      .day-btn { min-height: 46px; font-size: 14px; padding: 10px 8px; }
+      button, .file-label { min-height: 40px; padding: 9px 16px; font-size: 13.5px; }
+      button.sm, .file-label.sm { min-height: 36px; padding: 7px 13px; font-size: 12.5px; }
+      header.site-header button, header.site-header .file-label { min-height: 28px; height: 28px; padding: 4px 10px; font-size: 11.5px; }
+      .dock-snowdrifts, nav.bottom-dock { max-width: 640px; }
+      .dock-item { padding: 9px 6px; font-size: 11px; }
+      .dock-item svg { width: 19px; height: 19px; }
+    }
+
+    @media (max-width: 640px) {
+      header.site-header { border-radius: 0 0 22px 22px; }
+      .header-inner { gap: 6px; padding: 8px 0; }
+      .header-actions { gap: 5px; }
+      .editor-code-input { width: 92px; height: 26px; padding: 3px 8px !important; font-size: 11.5px !important; }
+      header.site-header button, header.site-header .file-label { min-height: 26px; height: 26px; padding: 3px 8px; font-size: 11px; }
+      .icon-btn { width: 26px; height: 26px; min-height: 26px; }
+      .icon-btn svg { width: 12px; height: 12px; }
+      .save-badge { height: 26px; padding: 0 8px; font-size: 10.5px; }
+      .days-bar {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding: 7px;
+      }
+      .days-bar::-webkit-scrollbar { display: none; }
+      .day-btn {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 78px;
+        min-height: 42px;
+        padding: 9px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .countdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+      .countdown-unit { padding: 7px 4px; gap: 3px; }
+      .countdown-value { font-size: 14px; }
+      .countdown-label { font-size: 10px; }
+      .garland-svg { height: 30px; }
+      .ny-ornament { font-size: 15px !important; }
+      .o-top-mid-l, .o-top-mid-r, .o-ml2, .o-mr2, .o-bl2, .o-br2, .o-tl3, .o-tr3, .o-ml3, .o-mr3 { display: none; }
+      section.block { padding: 18px 14px; }
+      .toolbar-strip { flex-direction: column; align-items: stretch; }
+      .toolbar-actions { justify-content: space-between; }
+      .toolbar-actions button { flex: 1 1 auto; }
+      .row input[type="text"] { width: 100%; }
+    }
+  </style>
+</head>
+<body data-theme="newyear-palette">
+  <input id="hwPhotoInput" type="file" accept="image/*,.heic,.heif" multiple class="sr-file-input" aria-hidden="true" tabindex="-1" />
+
+  <div id="splashScreen" class="splash-overlay" aria-hidden="true">
+    <div class="splash-lens">
+      <div class="splash-ring"></div>
+      <div id="splashTitle" class="splash-title">7Б · С Новым годом</div>
+    </div>
+  </div>
+
+  <div id="partyLayer" class="party-layer hidden" aria-hidden="true">
+    <span class="party-orb o1"></span>
+    <span class="party-orb o2"></span>
+    <span class="party-orb o3"></span>
+    <span class="party-orb o4"></span>
+    <span class="party-beam b1"></span>
+    <span class="party-beam b2"></span>
+    <span class="party-beam b3"></span>
+    <span class="party-beam b4"></span>
+    <span class="party-beam b5"></span>
+  </div>
+
+  <div id="nyDecorLayer" class="ny-decor-layer" aria-hidden="true">
+    <span class="ny-ornament o-tl">🎄</span><span class="ny-ornament o-tr">❄️</span><span class="ny-ornament o-tl2">🔔</span><span class="ny-ornament o-tr2">🎀</span>
+    <span class="ny-ornament o-tl3">🎅</span><span class="ny-ornament o-tr3">🦌</span><span class="ny-ornament o-ml">🪩</span><span class="ny-ornament o-mr">✨</span>
+    <span class="ny-ornament o-ml2">🍬</span><span class="ny-ornament o-mr2">🌟</span><span class="ny-ornament o-ml3">🕯️</span><span class="ny-ornament o-mr3">🎆</span>
+    <span class="ny-ornament o-bl">🎁</span><span class="ny-ornament o-br">⛄</span><span class="ny-ornament o-bl2">❄️</span><span class="ny-ornament o-br2">🎄</span>
+    <span class="ny-ornament o-top-mid-l">❄️</span><span class="ny-ornament o-top-mid-r">✨</span>
+    <span class="ny-sparkle s1"></span><span class="ny-sparkle s2"></span><span class="ny-sparkle s3"></span><span class="ny-sparkle s4"></span>
+    <span class="ny-sparkle s5"></span><span class="ny-sparkle s6"></span><span class="ny-sparkle s7"></span><span class="ny-sparkle s8"></span>
+    <span class="ny-sparkle s9"></span><span class="ny-sparkle s10"></span>
+  </div>
+
+  <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+  <div id="pushBannerStack" class="push-banner-stack" aria-live="polite"></div>
+  <div id="fatalErrorBox" class="fatal-banner hidden"></div>
+
+  <header class="site-header">
+    <div id="garlandWrap" class="garland-wrap" aria-hidden="true">
+      <svg id="garlandSvg" class="garland-svg" viewBox="0 0 1000 38" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-label="7Б класс" title="7Б класс">
+          <img id="brandMarkImg" class="brand-mark-img" alt="7Б" />
+        </div>
+        <span id="brandTitle" class="brand-title">7Б · С Новым годом</span>
+        <span id="modeBadge" class="mode-pill">Просмотр</span>
+      </div>
+
+      <div class="header-actions">
+        <span id="saveStatus" class="save-badge">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="saveStatusText">Live · Сохранено</span>
+        </span>
+        <input id="editorCodeInput" class="editor-code-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Код редактора" aria-label="Код редактора" />
+        <button id="editorBtn" class="secondary sm" type="button">Войти</button>
+        <button id="topNotifBtn" class="icon-btn" type="button" data-tab-target="notifications" aria-label="Уведомления" title="Уведомления">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span id="topNotifBadge" class="msg-badge hidden">0</span>
+        </button>
+        <button id="adminPanelBtn" class="icon-btn" type="button" aria-label="Панель администратора" title="Панель администратора">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l7 3.5v6c0 5-3 8.8-7 10.5-4-1.7-7-5.5-7-10.5v-6L12 2z" />
+            <circle cx="12" cy="11.5" r="2" />
+          </svg>
+        </button>
+        <button id="reloadPageBtn" class="icon-btn" type="button" aria-label="Перезагрузить страницу" title="Перезагрузить страницу">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="schedule" class="block tab-panel is-festive" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h1 id="scheduleHeading">Расписание и Д/З 7Б</h1>
+          <div id="scheduleSubtitle" class="subtitle">С наступающим Новым годом — уроки, домашнее задание и отметки о выполнении за день</div>
+        </div>
+        <div id="hwProgressBox" class="progress-box">
+          <div class="progress-track" aria-hidden="true">
+            <div id="hwProgressBar" class="progress-fill"></div>
+          </div>
+          <span id="hwProgress" class="subtitle" style="margin: 0; white-space: nowrap;">0 из 0 (0%)</span>
+        </div>
+      </div>
+
+      <div id="daysBar" class="days-bar" role="tablist" aria-label="Дни недели"></div>
+      <div id="daySummaryBar" class="day-summary-bar"></div>
+      <div id="lessonsContainer"></div>
+
+      <div id="lessonEditorPanel" class="editor-panel hidden">
+        <div class="editor-panel-title">Добавить урок и домашнее задание</div>
+        <div class="preset-row" aria-label="Быстрые предметы">
+          <button type="button" class="preset-chip" data-subj-preset="Алгебра">Алгебра</button>
+          <button type="button" class="preset-chip" data-subj-preset="Русский язык">Русский язык</button>
+          <button type="button" class="preset-chip" data-subj-preset="История">История</button>
+          <button type="button" class="preset-chip" data-subj-preset="Английский">Английский</button>
+          <button type="button" class="preset-chip" data-subj-preset="География">География</button>
+          <button type="button" class="preset-chip" data-subj-preset="Физика">Физика</button>
+        </div>
+        <div class="row">
+          <input id="subjInput" type="text" placeholder="Предмет (например, История)" />
+          <input id="hwNoteInput" type="text" placeholder="Пометка / срок (например, к пятнице)" />
+          <input id="hwInput" type="text" placeholder="Домашнее задание" style="flex: 1; min-width: 200px;" />
+          <label class="notif-toggle" style="margin: 0;">
+            <input id="hwImportantInput" type="checkbox" />
+            <span>Важное</span>
+          </label>
+          <button id="pickDraftPhotoBtn" type="button" class="secondary">Фото к Д/З (до 10)</button>
+          <button id="addLessonBtn" type="button">Добавить</button>
+          <button id="clearLessonFormBtn" type="button" class="secondary">Очистить форму</button>
+        </div>
+        <div class="preset-row" aria-label="Быстрые пометки срока">
+          <button type="button" class="preset-chip" data-note-preset="к завтрашнему уроку">к завтрашнему уроку</button>
+          <button type="button" class="preset-chip" data-note-preset="на каникулы">на каникулы</button>
+          <button type="button" class="preset-chip" data-note-preset="в тетради">в тетради</button>
+          <button type="button" class="preset-chip" data-note-preset="устно">устно</button>
+        </div>
+        <div id="hwPhotoPreviewBox" class="photo-preview-box hidden">
+          <div class="photo-preview-head">
+            <span id="hwPhotoPreviewCount">Фото к Д/З: 0 из 10</span>
+            <button id="clearHwPhotoBtn" type="button" class="secondary sm">Убрать все фото</button>
+          </div>
+          <div id="hwPhotoPreviewGrid" class="photo-preview-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="block tab-panel is-festive hidden" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h2>Магазин</h2>
+          <div class="subtitle">Раздел магазина 7Б класса</div>
+        </div>
+      </div>
+      <div class="shop-soon-box">
+        <div class="shop-soon-title">СКОРО</div>
+      </div>
+    </section>
+
+    <section id="announcements" class="block tab-panel is-festive hidden" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h2>Объявления</h2>
+          <div class="subtitle">Важное по учёбе и новости для класса</div>
+        </div>
+      </div>
+
+      <div id="announcementsContainer"></div>
+
+      <div id="newsEditorPanel" class="editor-panel hidden">
+        <div class="editor-panel-title">Новое объявление</div>
+        <div class="row">
+          <input id="newsInput" type="text" placeholder="Напиши сообщение для 7Б" style="flex: 1; min-width: 200px;" />
+          <button id="addNewsBtn" type="button">Опубликовать</button>
+        </div>
+        <div id="newsCharCount" class="subtitle">0 символов</div>
+      </div>
+    </section>
+
+    <section id="newyear" class="block tab-panel is-festive hidden" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h2>Новый год</h2>
+          <div class="subtitle">Обратный отсчёт по омскому времени, снегопад, гирлянда и украшения</div>
+        </div>
+      </div>
+
+      <div id="nyBannerStrip" class="ny-banner-strip">
+        <span>🎄✨❄️ С наступающим Новым годом, 7Б! ❄️✨🎄</span>
+      </div>
+
+      <div id="nyUpdateCountdownCard" class="settings-card countdown-card">
+        <div class="settings-card-title">Следующее обновление</div>
+        <div class="countdown-grid" aria-live="polite">
+          <div class="countdown-unit"><span id="updDays" class="countdown-value">0</span><span class="countdown-label">дней</span></div>
+          <div class="countdown-unit"><span id="updHours" class="countdown-value">00</span><span class="countdown-label">ч</span></div>
+          <div class="countdown-unit"><span id="updMinutes" class="countdown-value">00</span><span class="countdown-label">мин</span></div>
+          <div class="countdown-unit"><span id="updSeconds" class="countdown-value">00</span><span class="countdown-label">сек</span></div>
+        </div>
+        <div class="countdown-tz-note">
+          <span>Цель: 9 декабря в 00:00 · Омск</span>
+          <span id="updOmskClockLabel">Сейчас в Омске: --:--:--</span>
+        </div>
+      </div>
+
+      <div id="nyCountdownCard" class="settings-card countdown-card">
+        <div class="settings-card-title">Обратный отсчёт до Нового года · Омск</div>
+        <div class="countdown-grid" aria-live="polite">
+          <div class="countdown-unit"><span id="cdDays" class="countdown-value">0</span><span class="countdown-label">дней</span></div>
+          <div class="countdown-unit"><span id="cdHours" class="countdown-value">00</span><span class="countdown-label">ч</span></div>
+          <div class="countdown-unit"><span id="cdMinutes" class="countdown-value">00</span><span class="countdown-label">мин</span></div>
+          <div class="countdown-unit"><span id="cdSeconds" class="countdown-value">00</span><span class="countdown-label">сек</span></div>
+        </div>
+        <div class="countdown-tz-note">
+          <span id="nyTargetLabel">Цель: 1 января в 00:00 · Омск</span>
+          <span id="nyOmskClockLabel">Сейчас в Омске: --:--:--</span>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-title">Главный переключатель</div>
+        <div class="notif-prefs-grid">
+          <label class="notif-toggle is-master"><input id="prefNewYearAll" type="checkbox" /><span>Всё новогоднее</span></label>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-title">Элементы и украшения</div>
+        <div class="notif-prefs-grid">
+          <label class="notif-toggle"><input id="nyPrefSnow" type="checkbox" /><span>Снегопад</span></label>
+          <label class="notif-toggle"><input id="nyPrefGarland" type="checkbox" /><span>Гирлянда сверху</span></label>
+          <label class="notif-toggle"><input id="nyPrefDecor" type="checkbox" /><span>Ёлочные игрушки и огоньки</span></label>
+          <label class="notif-toggle"><input id="nyPrefThemeText" type="checkbox" /><span>Новогодние подписи и счётчик</span></label>
+        </div>
+        <div id="nyStickersShelf" class="ny-stickers-shelf" aria-hidden="true">
+          <span>🎄</span><span>🎅</span><span>🦌</span><span>⛄</span><span>🎁</span><span>🔔</span><span>🪩</span><span>❄️</span><span>🕯️</span><span>🎆</span><span>🍬</span><span>🌟</span>
+        </div>
+        <div class="settings-card-title" style="margin-top: 12px;">Сила снегопада</div>
+        <div id="nySnowChipsBox" class="theme-chips">
+          <button type="button" class="secondary sm snow-chip" data-snow-level="calm">Спокойный</button>
+          <button type="button" class="secondary sm snow-chip" data-snow-level="normal">Обычный</button>
+          <button type="button" class="secondary sm snow-chip" data-snow-level="storm">Метель</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="notifications" class="block tab-panel is-festive hidden" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h2 id="notifHeading">Уведомления</h2>
+          <div id="pushStatusSubtitle" class="subtitle">Live-лента событий и уведомления · Омск</div>
+        </div>
+        <div class="head-actions">
+          <button id="testNotifBtn" class="secondary sm" type="button">Тест</button>
+          <button id="checkNotifNowBtn" class="secondary sm" type="button">Синхронизировать</button>
+          <button id="pushPermBtn" class="secondary sm" type="button">Включить уведомления</button>
+          <button id="clearNotifBtn" class="secondary sm" type="button">Очистить</button>
+        </div>
+      </div>
+
+      <div class="notif-prefs-box">
+        <div class="notif-prefs-title">Получать уведомления, когда пишут:</div>
+        <div class="notif-prefs-grid">
+          <label class="notif-toggle"><input id="prefAnnouncements" type="checkbox" /><span>Объявления</span></label>
+          <label class="notif-toggle"><input id="prefPinned" type="checkbox" /><span>Закрепление объявлений</span></label>
+        </div>
+      </div>
+
+      <div id="notificationsContainer"></div>
+
+      <div class="legal-box">
+        <div><strong>Как работают уведомления:</strong> при обновлении данных через облако приходит уведомление в браузер/SW, всплывающий баннер на экране, звук и запись в ленте по омскому времени.</div>
+      </div>
+    </section>
+
+    <section id="settings" class="block tab-panel is-festive hidden" role="tabpanel">
+      <div class="block-head">
+        <div>
+          <h2>Настройки и копия данных</h2>
+          <div class="subtitle">Оформление, вид карточек, сохранение и live-облако</div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-title">Статистика и счётчики</div>
+        <div id="statsSummaryBox" class="day-summary-bar" style="margin-bottom: 0;"></div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-title">Тема оформления</div>
+        <div id="themeChipsBox" class="theme-chips">
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="newyear-palette">Новогодняя</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="energy">Энергия</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="glass">Темное матовое стекло</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="light-glass">Светлое матовое стекло</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="frost">Тёмно-синий</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="y2010s">2010-е</button>
+          <button type="button" class="secondary sm theme-chip" data-theme-choice="tiktok">Тик-ток</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <div class="settings-card-title">Вид карточек</div>
+        <div class="notif-prefs-grid">
+          <label class="notif-toggle"><input id="prefCompact" type="checkbox" /><span>Компактные карточки</span></label>
+          <label class="notif-toggle"><input id="prefShowNumbers" type="checkbox" /><span>Номера уроков</span></label>
+          <label class="notif-toggle"><input id="prefShowHints" type="checkbox" /><span>Подсказки под фото</span></label>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 0;">
+        <button id="exportBtn" class="secondary" type="button">Скачать копию (JSON)</button>
+        <label class="file-label secondary">Загрузить копию<input id="importFile" type="file" accept="application/json" class="hidden" /></label>
+        <button id="syncNowBtn" class="secondary" type="button">Обновить из облака</button>
+        <button id="clearLocalCacheBtn" class="secondary" type="button">Очистить локальный кэш</button>
+        <button id="resetPrefsBtn" class="secondary" type="button">Сбросить настройки</button>
+      </div>
+      <textarea id="backupArea" aria-label="Резервная копия данных JSON" class="hidden"></textarea>
+      <div class="legal-box">
+        <div><strong>О проекте:</strong> страница 7Б класса для расписания и домашнего задания.</div>
+        <div style="margin-top: 4px;"><strong>Время:</strong> омское время (UTC+6).</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-dock-wrap">
+    <div id="dockSnowdrifts" class="dock-snowdrifts" aria-hidden="true">
+      <div class="snowdrift-ridge">
+        <span class="snowdrift-mound m1"></span><span class="snowdrift-mound m2"></span><span class="snowdrift-mound m3"></span><span class="snowdrift-mound m4"></span>
+        <span class="snowdrift-puff p1"></span><span class="snowdrift-puff p2"></span><span class="snowdrift-puff p3"></span>
+      </div>
+      <nav class="bottom-dock" aria-label="Вкладки функций">
+        <button type="button" class="dock-item active" data-tab-target="schedule">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>Расписание</span>
+        </button>
+        <button type="button" class="dock-item" data-tab-target="shop">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+          <span>Магазин</span>
+        </button>
+        <button type="button" class="dock-item" data-tab-target="announcements">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-5v12L3 13v-2z" /><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></svg>
+          <span>Объявления</span>
+          <span id="dockAnnBadge" class="msg-badge hidden">0</span>
+        </button>
+        <button type="button" class="dock-item" data-tab-target="newyear">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z" /></svg>
+          <span>Новый год</span>
+        </button>
+        <button type="button" class="dock-item" data-tab-target="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          <span>Настройки</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div id="adminPanelModal" class="admin-modal hidden" role="dialog" aria-modal="true" aria-label="Панель администратора">
+    <div class="admin-modal-card">
+      <div class="admin-modal-head">
+        <h3 class="admin-modal-title">Панель администратора</h3>
+        <button id="closeAdminPanelBtn" type="button" class="secondary sm">Закрыть</button>
+      </div>
+      <div id="adminLockedBox" class="editor-panel" style="margin-top: 0;">
+        <div class="editor-panel-title">Введите код редактора для доступа к функциям</div>
+        <div class="row">
+          <input id="adminModalCodeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Код" style="flex: 1;" />
+          <button id="adminModalUnlockBtn" type="button" class="sm">Войти</button>
+        </div>
+      </div>
+      <div id="adminControlsBox" class="admin-actions-grid hidden">
+        <button id="togglePartyBtn" type="button">Запустить вечеринку (лазеры и огни)</button>
+        <button id="toggleStrobeBtn" type="button" class="secondary">Стробоскоп</button>
+        <button id="partyPulseBtn" type="button" class="secondary">Звуковой импульс</button>
+        <button id="clearBannersBtn" type="button" class="secondary">Скрыть всплывающие баннеры</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" class="lightbox-img" alt="Открытое фото" />
+      <div class="lightbox-actions">
+        <span id="lightboxCounter" class="subtitle" style="margin: 0; color: #f4f4f5;"></span>
+        <button id="closeLightboxBtn" type="button" class="sm">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerBrand">7Б класс</span>
+      <span id="footerInfo">Live-подключение запускается · Омск</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "klass_online_7b_8b_v3";
+      const LEGACY_STORAGE_KEYS = ["klass_online_7b_v2", "klass_online_7b_v1"];
+      const NOTIF_PREFS_KEY = "klass_online_7b_notif_prefs_v1";
+      const UI_PREFS_KEY = "klass_online_7b_ui_prefs_v1";
+      const SEEN_ANNOUNCEMENTS_KEY = "klass_online_7b_seen_ann_v1";
+      const SEEN_NOTIFS_KEY = "klass_online_7b_seen_notifs_v1";
+      const NAME_PREFIX = "KLASS_ONLINE_7B_8B_STATE:";
+      const DB_URL = "https://aesh-5001f-default-rtdb.firebaseio.com/klass_online_7b.json";
+      const EDITOR_CODE = "0202";
+      const ACTIVE_CLASS = "7Б";
+      const MAX_HW_PHOTOS = 10;
+      const DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
+      const TAB_IDS = ["schedule", "shop", "announcements", "newyear", "notifications", "settings"];
+      const VALID_THEMES = ["newyear-palette", "energy", "glass", "light-glass", "frost", "y2010s", "tiktok"];
+      const CLIENT_ID = "c_" + Math.random().toString(36).slice(2, 10);
+      const OMSK_OFFSET_MS = 6 * 60 * 60 * 1000;
+
+      const SW_SOURCE = [
+        'const CHANNEL_NAME = "klass_7b_live_bus";',
+        'const bus = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL_NAME) : null;',
+        'self.addEventListener("install", function (event) { self.skipWaiting(); });',
+        'self.addEventListener("activate", function (event) { event.waitUntil(self.clients.claim()); });',
+        'self.addEventListener("message", function (event) {',
+        '  const msg = event && event.data;',
+        '  if (!msg || typeof msg !== "object") return;',
+        '  if (msg.type === "NOTIFY_BG" && msg.title && msg.body) {',
+        '    event.waitUntil(self.registration.showNotification(msg.title, {',
+        '      body: msg.body,',
+        '      tag: msg.tag || "klass-7b-" + Date.now(),',
+        '      renotify: true',
+        '    }));',
+        '  }',
+        '});',
+        'self.addEventListener("notificationclick", function (event) {',
+        '  event.notification.close();',
+        '  if (bus) bus.postMessage({ type: "OPEN_NOTIFICATIONS" });',
+        '  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {',
+        '    if (list.length > 0) return list[0].focus();',
+        '    return self.clients.openWindow("./");',
+        '  }));',
+        '});'
+      ].join("\n");
+
+      let memoryFallbackState = "";
+      let memoryUiPrefs = "";
+      let memoryNotifPrefs = "";
+      let draftHwPhotos = [];
+      let pendingLessonIdForPhoto = null;
+      let activeLessonEdit = null;
+      let activeNewsEditId = null;
+      let isCloudPushInFlight = false;
+      let isCloudPullInFlight = false;
+      let hasPendingCloudWrite = false;
+      let isLiveStreamConnected = false;
+      let liveEventSource = null;
+      let liveReconnectTimer = null;
+      let backgroundPollTimer = null;
+      let syncTimer = null;
+      let toastTimer = null;
+      let splashDismissed = false;
+      let splashSafetyTimer = null;
+      let seenAnnouncementIds = new Set();
+      let seenNotifIds = new Set();
+      let hasInitializedSeenAnnouncements = false;
+      let hasInitializedSeenNotifs = false;
+      let renderedBrandIconUrl = "";
+      let renderedBrandIconKey = "";
+      let swRegistration = null;
+      let unreadAnnCount = 0;
+      let unreadNotifCount = 0;
+      let audioCtxInstance = null;
+      let hasAutoAskedPermission = false;
+      let isPartyActive = false;
+      let isStrobeActive = false;
+      const liveChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("klass_7b_live_bus") : null;
+
+      let notifPrefs = { announcements: true, pinned: true };
+      let uiPrefs = {
+        theme: "newyear-palette", snow: true, garland: true, nyDecor: true, nyThemeText: true,
+        snowLevel: "normal", compactCards: false, showLessonNumbers: true, showPhotoHints: true
+      };
+
+      function getOmskNowObj() { return new Date(Date.now() + OMSK_OFFSET_MS); }
+      function pad2(n) { return String(n).padStart(2, "0"); }
+      function formatOmskDate(d) { const dt = d || getOmskNowObj(); return pad2(dt.getUTCDate()) + "." + pad2(dt.getUTCMonth() + 1) + "." + dt.getUTCFullYear(); }
+      function formatOmskTime(d) { const dt = d || getOmskNowObj(); return pad2(dt.getUTCHours()) + ":" + pad2(dt.getUTCMinutes()) + ":" + pad2(dt.getUTCSeconds()); }
+      function formatOmskDateTime(d) { const dt = d || getOmskNowObj(); return formatOmskDate(dt) + " · " + formatOmskTime(dt); }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el || !msg) return;
+        el.textContent = msg; el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add("hidden"); }, 2200);
+      }
+
+      function playNotifChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!audioCtxInstance) audioCtxInstance = new AudioCtx();
+          if (audioCtxInstance.state === "suspended") audioCtxInstance.resume().catch(function () {});
+          const now = audioCtxInstance.currentTime;
+          const osc = audioCtxInstance.createOscillator();
+          const gain = audioCtxInstance.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(740, now);
+          osc.frequency.setValueAtTime(988, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          osc.connect(gain); gain.connect(audioCtxInstance.destination);
+          osc.start(now); osc.stop(now + 0.25);
+        } catch (err) {}
+      }
+
+      function showPushOverlayToast(title, body) {
+        const stack = document.getElementById("pushBannerStack");
+        if (!stack) return;
+        const card = document.createElement("div");
+        card.className = "push-banner-card"; card.setAttribute("role", "status");
+        card.innerHTML = '<div class="push-banner-title">' + escapeHtml(title || "7Б класс") + '</div><div class="push-banner-body">' + escapeHtml(body || "") + "</div>";
+        card.onclick = function () { if (card.parentNode) card.parentNode.removeChild(card); switchTab("notifications"); };
+        stack.appendChild(card);
+        while (stack.children.length > 3) stack.removeChild(stack.firstChild);
+        setTimeout(function () { if (card.parentNode) card.parentNode.removeChild(card); }, 4200);
+      }
+
+      function updateMessageBadges() {
+        const badges = [
+          { el: document.getElementById("dockAnnBadge"), count: unreadAnnCount },
+          { el: document.getElementById("topNotifBadge"), count: unreadNotifCount }
+        ];
+        badges.forEach(function (item) {
+          if (!item.el) return;
+          if (item.count > 0) {
+            item.el.textContent = item.count > 99 ? "99+" : String(item.count);
+            item.el.classList.remove("hidden");
+          } else {
+            item.el.textContent = "0"; item.el.classList.add("hidden");
+          }
+        });
+      }
+
+      function dismissSplashScreen() {
+        if (splashDismissed) return;
+        splashDismissed = true;
+        if (splashSafetyTimer) { clearTimeout(splashSafetyTimer); splashSafetyTimer = null; }
+        const el = document.getElementById("splashScreen");
+        if (!el) return;
+        el.classList.add("is-hiding");
+        setTimeout(function () { el.classList.add("hidden"); }, 260);
+      }
+
+      function getLocalDateStamp() {
+        const omsk = getOmskNowObj();
+        return omsk.getUTCFullYear() + "-" + pad2(omsk.getUTCMonth() + 1) + "-" + pad2(omsk.getUTCDate());
+      }
+
+      function getTodayWeekdayName() {
+        const jsDay = getOmskNowObj().getUTCDay();
+        return (jsDay >= 1 && jsDay <= 5) ? DAYS[jsDay - 1] : "Понедельник";
+      }
+
+      function splitDuration(diffMs) {
+        const clamped = Math.max(0, diffMs);
+        const totalSeconds = Math.floor(clamped / 1000);
+        return {
+          days: Math.floor(totalSeconds / 86400),
+          hoursStr: pad2(Math.floor((totalSeconds % 86400) / 3600)),
+          minutesStr: pad2(Math.floor((totalSeconds % 3600) / 60)),
+          secondsStr: pad2(totalSeconds % 60)
+        };
+      }
+
+      function getOmskCountdownData() {
+        const nowUtcMs = Date.now();
+        const omskNow = new Date(nowUtcMs + OMSK_OFFSET_MS);
+        const omskYear = omskNow.getUTCFullYear();
+        const targetOmskYear = omskYear + 1;
+        const targetOmskAsUtcMs = Date.UTC(targetOmskYear, 0, 1, 0, 0, 0, 0);
+        const parts = splitDuration(targetOmskAsUtcMs - (nowUtcMs + OMSK_OFFSET_MS));
+        return {
+          targetYear: targetOmskYear,
+          days: parts.days,
+          hoursStr: parts.hoursStr,
+          minutesStr: parts.minutesStr,
+          secondsStr: parts.secondsStr,
+          omskClockStr: formatOmskDateTime(omskNow)
+        };
+      }
+
+      function getNextUpdateCountdownData() {
+        const nowUtcMs = Date.now();
+        const omskNow = new Date(nowUtcMs + OMSK_OFFSET_MS);
+        let year = omskNow.getUTCFullYear();
+        let targetMs = Date.UTC(year, 11, 9, 0, 0, 0, 0);
+        if (nowUtcMs + OMSK_OFFSET_MS >= targetMs) {
+          targetMs = Date.UTC(year + 1, 11, 9, 0, 0, 0, 0);
+        }
+        const parts = splitDuration(targetMs - (nowUtcMs + OMSK_OFFSET_MS));
+        return {
+          days: parts.days,
+          hoursStr: parts.hoursStr,
+          minutesStr: parts.minutesStr,
+          secondsStr: parts.secondsStr,
+          omskClockStr: formatOmskDateTime(omskNow)
+        };
+      }
+
+      function updateOmskCountdownUI() {
+        const data = getOmskCountdownData();
+        const cdDays = document.getElementById("cdDays");
+        const cdHours = document.getElementById("cdHours");
+        const cdMinutes = document.getElementById("cdMinutes");
+        const cdSeconds = document.getElementById("cdSeconds");
+        const targetLabel = document.getElementById("nyTargetLabel");
+        const clockLabel = document.getElementById("nyOmskClockLabel");
+        if (cdDays) cdDays.textContent = String(data.days);
+        if (cdHours) cdHours.textContent = data.hoursStr;
+        if (cdMinutes) cdMinutes.textContent = data.minutesStr;
+        if (cdSeconds) cdSeconds.textContent = data.secondsStr;
+        if (targetLabel) targetLabel.textContent = "До " + data.targetYear + " года · 1 января 00:00 · Омск";
+        if (clockLabel) clockLabel.textContent = "Сейчас в Омске: " + data.omskClockStr;
+
+        const upd = getNextUpdateCountdownData();
+        const updDays = document.getElementById("updDays");
+        const updHours = document.getElementById("updHours");
+        const updMinutes = document.getElementById("updMinutes");
+        const updSeconds = document.getElementById("updSeconds");
+        const updClock = document.getElementById("updOmskClockLabel");
+        if (updDays) updDays.textContent = String(upd.days);
+        if (updHours) updHours.textContent = upd.hoursStr;
+        if (updMinutes) updMinutes.textContent = upd.minutesStr;
+        if (updSeconds) updSeconds.textContent = upd.secondsStr;
+        if (updClock) updClock.textContent = "Сейчас в Омске: " + upd.omskClockStr;
+      }
+
+      function isAnyNewYearEnabled() { return Boolean(uiPrefs.snow || uiPrefs.garland || uiPrefs.nyDecor || uiPrefs.nyThemeText); }
+
+      function loadSeenAnnouncements() {
+        seenAnnouncementIds = new Set();
+        try {
+          const raw = window.localStorage.getItem(SEEN_ANNOUNCEMENTS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === "string" && id) seenAnnouncementIds.add(id); });
+        } catch (err) {}
+      }
+
+      function saveSeenAnnouncements() {
+        try { window.localStorage.setItem(SEEN_ANNOUNCEMENTS_KEY, JSON.stringify(Array.from(seenAnnouncementIds).slice(-100))); } catch (err) {}
+      }
+
+      function loadSeenNotifs() {
+        seenNotifIds = new Set();
+        try {
+          const raw = window.localStorage.getItem(SEEN_NOTIFS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          if (Array.isArray(arr)) arr.forEach(function (id) { if (typeof id === "string" && id) seenNotifIds.add(id); });
+        } catch (err) {}
+      }
+
+      function saveSeenNotifs() {
+        try { window.localStorage.setItem(SEEN_NOTIFS_KEY, JSON.stringify(Array.from(seenNotifIds).slice(-100))); } catch (err) {}
+      }
+
+      function detectDeviceGlassTheme() { return "newyear-palette"; }
+
+      function loadUiPrefs() {
+        const validLevels = ["calm", "normal", "storm"];
+        let hasSavedPrefs = false;
+        let raw = memoryUiPrefs;
+        try { const lsVal = window.localStorage.getItem(UI_PREFS_KEY); if (lsVal) raw = lsVal; } catch (err) {}
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              hasSavedPrefs = true;
+              const mappedTheme = (parsed.theme === "neon" || parsed.theme === "electric-orange") ? "newyear-palette" : parsed.theme;
+              uiPrefs = {
+                theme: VALID_THEMES.includes(mappedTheme) ? mappedTheme : detectDeviceGlassTheme(),
+                snow: parsed.snow !== false, garland: parsed.garland !== false,
+                nyDecor: parsed.nyDecor !== false, nyThemeText: parsed.nyThemeText !== false,
+                snowLevel: validLevels.includes(parsed.snowLevel) ? parsed.snowLevel : "normal",
+                compactCards: Boolean(parsed.compactCards), showLessonNumbers: parsed.showLessonNumbers !== false,
+                showPhotoHints: parsed.showPhotoHints !== false
+              };
+            }
+          } catch (err) {}
+        }
+        if (!hasSavedPrefs) { uiPrefs.theme = detectDeviceGlassTheme(); saveUiPrefs(); }
+      }
+
+      function saveUiPrefs() {
+        const serialized = JSON.stringify(uiPrefs);
+        memoryUiPrefs = serialized;
+        try { window.localStorage.setItem(UI_PREFS_KEY, serialized); } catch (err) {}
+      }
+
+      function applyTheme(chosen) {
+        if (!VALID_THEMES.includes(chosen)) return;
+        uiPrefs.theme = chosen; document.body.setAttribute("data-theme", chosen);
+        document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+          const isAct = btn.getAttribute("data-theme-choice") === chosen;
+          btn.classList.toggle("is-active", isAct); btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        saveUiPrefs();
+        initBrandIcon(true);
+      }
+
+      function applyNewYearLabels() {
+        const nyText = Boolean(uiPrefs.nyThemeText);
+        const brandTitle = document.getElementById("brandTitle");
+        const splashTitle = document.getElementById("splashTitle");
+        const footerBrand = document.getElementById("footerBrand");
+        const scheduleSub = document.getElementById("scheduleSubtitle");
+        const bannerStrip = document.getElementById("nyBannerStrip");
+        const countdownCard = document.getElementById("nyCountdownCard");
+
+        if (brandTitle) brandTitle.textContent = nyText ? (ACTIVE_CLASS + " · С Новым годом") : (ACTIVE_CLASS + " класс");
+        if (splashTitle) splashTitle.textContent = nyText ? (ACTIVE_CLASS + " · С Новым годом") : (ACTIVE_CLASS + " класс");
+        if (footerBrand) footerBrand.textContent = nyText ? (ACTIVE_CLASS + " класс · С Новым годом") : (ACTIVE_CLASS + " класс");
+        if (scheduleSub) scheduleSub.textContent = nyText ? "С наступающим Новым годом — расписание и отметки домашнего задания за день" : "Расписание уроков и отметки домашнего задания за день";
+        if (bannerStrip) bannerStrip.classList.toggle("hidden", !nyText);
+        if (countdownCard) countdownCard.classList.toggle("hidden", !nyText);
+        document.title = nyText ? (ACTIVE_CLASS + " Домашнее задание — С Новым годом!") : (ACTIVE_CLASS + " Домашнее задание");
+      }
+
+      function applyUiPrefs() {
+        if (!VALID_THEMES.includes(uiPrefs.theme)) uiPrefs.theme = "newyear-palette";
+        document.body.setAttribute("data-theme", uiPrefs.theme);
+        document.querySelectorAll("[data-theme-choice]").forEach(function (btn) {
+          const isAct = btn.getAttribute("data-theme-choice") === uiPrefs.theme;
+          btn.classList.toggle("is-active", isAct); btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        document.querySelectorAll("[data-snow-level]").forEach(function (btn) {
+          const isAct = btn.getAttribute("data-snow-level") === uiPrefs.snowLevel;
+          btn.classList.toggle("is-active", isAct); btn.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+
+        const snowEl = document.getElementById("snowLayer");
+        if (snowEl) snowEl.classList.toggle("hidden", !uiPrefs.snow);
+        const driftsEl = document.getElementById("dockSnowdrifts");
+        if (driftsEl) driftsEl.classList.toggle("hidden", !(uiPrefs.snow || uiPrefs.nyDecor));
+        const garlandEl = document.getElementById("garlandWrap");
+        if (garlandEl) garlandEl.classList.toggle("hidden", !uiPrefs.garland);
+        const decorEl = document.getElementById("nyDecorLayer");
+        if (decorEl) decorEl.classList.toggle("hidden", !uiPrefs.nyDecor);
+        const stickersShelf = document.getElementById("nyStickersShelf");
+        if (stickersShelf) stickersShelf.classList.toggle("hidden", !uiPrefs.nyDecor);
+        document.querySelectorAll("section.block.is-festive").forEach(function (sec) {
+          sec.classList.toggle("festive-off", !uiPrefs.nyDecor);
+        });
+
+        const masterEl = document.getElementById("prefNewYearAll");
+        if (masterEl) masterEl.checked = isAnyNewYearEnabled();
+        const nySnowEl = document.getElementById("nyPrefSnow");
+        if (nySnowEl) nySnowEl.checked = Boolean(uiPrefs.snow);
+        const nyGarlandEl = document.getElementById("nyPrefGarland");
+        if (nyGarlandEl) nyGarlandEl.checked = Boolean(uiPrefs.garland);
+        const nyDecorEl = document.getElementById("nyPrefDecor");
+        if (nyDecorEl) nyDecorEl.checked = Boolean(uiPrefs.nyDecor);
+        const nyThemeTextEl = document.getElementById("nyPrefThemeText");
+        if (nyThemeTextEl) nyThemeTextEl.checked = Boolean(uiPrefs.nyThemeText);
+
+        [["prefCompact", "compactCards"], ["prefShowNumbers", "showLessonNumbers"], ["prefShowHints", "showPhotoHints"]].forEach(function (pair) {
+          const el = document.getElementById(pair[0]);
+          if (el) el.checked = Boolean(uiPrefs[pair[1]]);
+        });
+
+        applyNewYearLabels(); updateOmskCountdownUI(); initBrandIcon(false);
+      }
+
+      function initZoomLock() {
+        document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+        let lastTapTime = 0;
+        document.addEventListener("touchend", function (e) {
+          if (e.touches && e.touches.length > 0) return;
+          const now = Date.now();
+          if (now - lastTapTime < 300) {
+            const target = e.target;
+            const isEditable = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT");
+            if (!isEditable) e.preventDefault();
+          }
+          lastTapTime = now;
+        }, { passive: false });
+      }
+
+      function loadNotifPrefs() {
+        let raw = memoryNotifPrefs;
+        try { const lsVal = window.localStorage.getItem(NOTIF_PREFS_KEY); if (lsVal) raw = lsVal; } catch (err) {}
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            notifPrefs = {
+              announcements: parsed.announcements !== false,
+              pinned: parsed.pinned !== false
+            };
+          }
+        } catch (err) {}
+      }
+
+      function saveNotifPrefs() {
+        const serialized = JSON.stringify(notifPrefs);
+        memoryNotifPrefs = serialized;
+        try { window.localStorage.setItem(NOTIF_PREFS_KEY, serialized); } catch (err) {}
+      }
+
+      function syncNotifPrefsUI() {
+        [["prefAnnouncements", "announcements"], ["prefPinned", "pinned"]].forEach(function (pair) {
+          const el = document.getElementById(pair[0]);
+          if (el) el.checked = Boolean(notifPrefs[pair[1]]);
+        });
+      }
+
+      function initGarland() {
+        const svg = document.getElementById("garlandSvg");
+        if (!svg) return;
+        svg.innerHTML = "";
+        const ns = "http://www.w3.org/2000/svg";
+        const spanCount = 10; const width = 1000; const spanWidth = width / spanCount;
+        let pathD = "";
+        for (let i = 0; i < spanCount; i++) {
+          const x0 = i * spanWidth; const x1 = (i + 1) * spanWidth;
+          pathD += (i === 0 ? "M " + x0 + " 4 " : "") + "Q " + ((x0 + x1) / 2) + " 18, " + x1 + " 4 ";
+        }
+        const wire = document.createElementNS(ns, "path");
+        wire.setAttribute("d", pathD.trim()); wire.setAttribute("class", "garland-wire");
+        svg.appendChild(wire);
+
+        const colors = ["b-gold", "b-ice", "b-rose", "b-mint"];
+        for (let b = 0; b < 28; b++) {
+          const t = (b + 0.5) / 28; const x = t * width;
+          const spanIdx = Math.min(spanCount - 1, Math.floor(t * spanCount));
+          const localT = (t * spanCount) - spanIdx;
+          const y = 4 + 14 * 4 * localT * (1 - localT);
+
+          const socket = document.createElementNS(ns, "rect");
+          socket.setAttribute("x", (x - 3).toFixed(1)); socket.setAttribute("y", (y - 1).toFixed(1));
+          socket.setAttribute("width", "6"); socket.setAttribute("height", "4.5"); socket.setAttribute("rx", "1.2");
+          socket.setAttribute("class", "bulb-socket"); svg.appendChild(socket);
+
+          const lamp = document.createElementNS(ns, "ellipse");
+          lamp.setAttribute("cx", x.toFixed(1)); lamp.setAttribute("cy", (y + 8.5).toFixed(1));
+          lamp.setAttribute("rx", "4.6"); lamp.setAttribute("ry", "6.2");
+          lamp.setAttribute("class", "bulb-lamp " + colors[b % colors.length]); svg.appendChild(lamp);
+        }
+      }
+
+      function rebuildSnowfall() {
+        const layer = document.getElementById("snowLayer");
+        if (!layer) return;
+        layer.innerHTML = "";
+        const w = window.innerWidth;
+        const baseCount = w < 640 ? 55 : (w <= 1180 ? 72 : 88);
+        const mult = uiPrefs.snowLevel === "calm" ? 0.5 : (uiPrefs.snowLevel === "storm" ? 1.65 : 1);
+        const speedFactor = uiPrefs.snowLevel === "storm" ? 0.72 : (uiPrefs.snowLevel === "calm" ? 1.25 : 1);
+        const count = Math.max(15, Math.round(baseCount * mult));
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement("span"); flake.className = "snowflake";
+          const size = 2.2 + (i % 5) * 1.35;
+          flake.style.width = size + "px"; flake.style.height = size + "px";
+          flake.style.left = ((i * 29 + (i % 7) * 11) % 100) + "%";
+          flake.style.opacity = String(0.35 + (i % 4) * 0.15);
+          flake.style.animationDuration = ((7 + (i % 8) * 1.9) * speedFactor).toFixed(2) + "s";
+          flake.style.animationDelay = (-((i * 1.13) % 15)) + "s";
+          flake.style.setProperty("--drift", ((i % 2 === 0 ? 1 : -1) * (12 + (i % 6) * 4)) + "px");
+          layer.appendChild(flake);
+        }
+      }
+
+      function vibratePattern(pattern) {
+        try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(pattern); } catch (err) {}
+      }
+
+      function getThemeIconPalette() {
+        const festive = isAnyNewYearEnabled();
+        switch (uiPrefs.theme) {
+          case "energy":
+            return { bg: "#06132b", circle: "#0f295c", ring: "#facc15", leftText: "#facc15", rightText: "#ffffff", bar: "#e11d48" };
+          case "light-glass":
+            return { bg: "#dbeafe", circle: festive ? "#15803d" : "#2563eb", ring: festive ? "#facc15" : "#93c5fd", leftText: festive ? "#fde047" : "#ffffff", rightText: "#0f172a", bar: festive ? "#dc2626" : "#007aff" };
+          case "glass":
+            return { bg: "#18191c", circle: "#27292e", ring: "#a1a1aa", leftText: "#f4f4f5", rightText: "#e4e4e7", bar: "#a1a1aa" };
+          case "frost":
+            return { bg: "#061833", circle: "#0e3878", ring: "#38bdf8", leftText: "#7dd3fc", rightText: "#ffffff", bar: "#38bdf8" };
+          case "y2010s":
+            return { bg: "#16092b", circle: "#3b1575", ring: "#ff00aa", leftText: "#f5d0fe", rightText: "#ffffff", bar: "#ff00aa" };
+          case "tiktok":
+            return { bg: "#07080c", circle: "#181b24", ring: "#25f4ee", leftText: "#25f4ee", rightText: "#ffffff", bar: "#fe2c55" };
+          case "newyear-palette":
+          default:
+            return { bg: "#0b2419", circle: "#14532d", ring: "#facc15", leftText: "#facc15", rightText: "#ffffff", bar: "#ef4444" };
+        }
+      }
+
+      function generateBadgeIconDataUrl(size) {
+        const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext("2d"); if (!ctx) return "";
+        const pal = getThemeIconPalette();
+        const s = size, cx = s * 0.5, cy = s * 0.5;
+        ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, s, s);
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.375, 0, Math.PI * 2); ctx.fillStyle = pal.circle; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, s * 0.375 * 0.915, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.ring; ctx.lineWidth = Math.max(2, s * 0.011); ctx.stroke();
+        ctx.fillStyle = pal.leftText; ctx.fillRect(s * 0.25, s * 0.36, s * 0.242, s * 0.056);
+        ctx.beginPath(); ctx.moveTo(s * 0.422, s * 0.415); ctx.lineTo(s * 0.492, s * 0.415);
+        ctx.lineTo(s * 0.388, s * 0.625); ctx.lineTo(s * 0.316, s * 0.625); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = pal.rightText;
+        ctx.fillRect(s * 0.506, s * 0.36, s * 0.246, s * 0.055); ctx.fillRect(s * 0.506, s * 0.36, s * 0.068, s * 0.265);
+        ctx.fillRect(s * 0.506, s * 0.478, s * 0.246, s * 0.05); ctx.fillRect(s * 0.506, s * 0.573, s * 0.246, s * 0.052);
+        ctx.fillRect(s * 0.688, s * 0.478, s * 0.064, s * 0.147);
+        ctx.fillStyle = pal.bar; ctx.fillRect(cx - s * 0.0725, s * 0.678, s * 0.145, Math.max(2, s * 0.013));
+        return canvas.toDataURL("image/png");
+      }
+
+      function initBrandIcon(force) {
+        const iconKey = uiPrefs.theme + "|" + (isAnyNewYearEnabled() ? "1" : "0");
+        if (!force && renderedBrandIconUrl && renderedBrandIconKey === iconKey) return;
+        try {
+          const icon512 = generateBadgeIconDataUrl(512); const icon192 = generateBadgeIconDataUrl(192);
+          if (!icon512) return; renderedBrandIconUrl = icon512; renderedBrandIconKey = iconKey;
+          const markImg = document.getElementById("brandMarkImg"); if (markImg) markImg.src = icon192 || icon512;
+          const fav = document.getElementById("appFavicon"); const apple = document.getElementById("appleTouchIcon");
+          if (fav) fav.href = icon192 || icon512; if (apple) apple.href = icon512;
+          const metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute("content", getThemeIconPalette().bg);
+        } catch (err) {}
+      }
+
+      function updatePushStatusUI() {
+        const subEl = document.getElementById("pushStatusSubtitle");
+        const btnEl = document.getElementById("pushPermBtn");
+        if (!subEl) return;
+        if (!("Notification" in window)) {
+          subEl.textContent = "Системные пуши не поддерживаются · баннер, звук и лента · Омск";
+          if (btnEl) btnEl.textContent = "Баннер и лента"; return;
+        }
+        const perm = Notification.permission;
+        if (perm === "granted") {
+          subEl.textContent = "Системные уведомления + баннер + звук активны · Омск";
+          if (btnEl) btnEl.textContent = "Уведомления включены";
+        } else if (perm === "denied") {
+          subEl.textContent = "Системный пуш запрещён · баннер, звук и лента · Омск";
+          if (btnEl) btnEl.textContent = "Открыть настройки";
+        } else {
+          subEl.textContent = "Нажмите «Включить уведомления» · Омск";
+          if (btnEl) btnEl.textContent = "Включить уведомления";
+        }
+      }
+
+      function registerServiceWorkerIfPossible() {
+        updatePushStatusUI();
+        if (!("serviceWorker" in navigator)) return Promise.resolve(null);
+        const proto = window.location && window.location.protocol;
+        if (proto !== "https:" && window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1") {
+          updatePushStatusUI(); return Promise.resolve(null);
+        }
+        return navigator.serviceWorker.register("./sw.js", { scope: "./" })
+          .then(function (reg) { swRegistration = reg; updatePushStatusUI(); return reg; })
+          .catch(function () {
+            try {
+              const blob = new Blob([SW_SOURCE], { type: "application/javascript" });
+              const blobUrl = URL.createObjectURL(blob);
+              return navigator.serviceWorker.register(blobUrl)
+                .then(function (reg) { swRegistration = reg; updatePushStatusUI(); return reg; })
+                .catch(function () { updatePushStatusUI(); return null; });
+            } catch (e) { updatePushStatusUI(); return null; }
+          });
+      }
+
+      function requestNotificationsPermissionAndSetup(notifyUser) {
+        if (!("Notification" in window)) {
+          updatePushStatusUI();
+          if (notifyUser) showToast("Активны баннер, звук и лента уведомлений");
+          return Promise.resolve("unsupported");
+        }
+        if (Notification.permission === "granted") {
+          registerServiceWorkerIfPossible(); updatePushStatusUI();
+          if (notifyUser) showToast("Системные уведомления включены");
+          return Promise.resolve("granted");
+        }
+        if (Notification.permission === "denied") {
+          updatePushStatusUI();
+          if (notifyUser) showToast("Разрешите уведомления в настройках сайта в браузере");
+          return Promise.resolve("denied");
+        }
+        try {
+          const p = Notification.requestPermission(function (perm) {
+            updatePushStatusUI();
+            if (perm === "granted") { registerServiceWorkerIfPossible(); if (notifyUser) showToast("Системные уведомления включены"); }
+            else if (notifyUser) showToast("Системные не разрешены — работают баннер и лента");
+          });
+          if (p && typeof p.then === "function") {
+            return p.then(function (perm) {
+              updatePushStatusUI();
+              if (perm === "granted") { registerServiceWorkerIfPossible(); if (notifyUser) showToast("Системные уведомления включены"); }
+              else if (notifyUser) showToast("Системные не разрешены — работают баннер и лента");
+              return perm;
+            }).catch(function () { return Notification.permission; });
+          }
+          return Promise.resolve(Notification.permission);
+        } catch (err) { return Promise.resolve(Notification.permission); }
+      }
+
+      function applyActiveTabUI(targetId) {
+        const validTab = TAB_IDS.includes(targetId) ? targetId : "schedule";
+        state.activeTab = validTab;
+        if (validTab === "announcements") { unreadAnnCount = 0; markCurrentAnnouncementsSeen(); }
+        if (validTab === "notifications") { unreadNotifCount = 0; markCurrentNotificationsSeen(); }
+        updateMessageBadges();
+
+        document.querySelectorAll(".tab-panel").forEach(function (panel) { panel.classList.toggle("hidden", panel.id !== validTab); });
+        document.querySelectorAll(".dock-item").forEach(function (item) {
+          item.classList.toggle("active", item.getAttribute("data-tab-target") === validTab);
+        });
+        const topNotifBtn = document.getElementById("topNotifBtn");
+        if (topNotifBtn) topNotifBtn.classList.toggle("active", validTab === "notifications");
+        if (validTab === "settings") { renderStatsSummary(); applyUiPrefs(); }
+        else if (validTab === "newyear") { applyUiPrefs(); }
+        else if (validTab === "notifications") { renderNotifications(); }
+      }
+
+      function switchTab(targetId) {
+        if (!TAB_IDS.includes(targetId)) return;
+        vibratePattern(14);
+        pendingLessonIdForPhoto = null; activeLessonEdit = null; activeNewsEditId = null;
+        applyActiveTabUI(targetId); window.scrollTo(0, 0);
+      }
+
+      function initTabControls() {
+        document.querySelectorAll("[data-tab-target]").forEach(function (el) {
+          el.addEventListener("click", function () { const target = el.getAttribute("data-tab-target"); if (target) switchTab(target); });
+        });
+      }
+
+      function showFatalError(message) {
+        dismissSplashScreen();
+        const box = document.getElementById("fatalErrorBox");
+        if (!box) return;
+        box.textContent = "Ошибка: " + message; box.classList.remove("hidden");
+      }
+
+      window.addEventListener("error", function (event) {
+        dismissSplashScreen();
+        if (event && event.message) showFatalError(event.message);
+      });
+
+      window.addEventListener("unhandledrejection", function (event) {
+        dismissSplashScreen();
+        const reason = event && event.reason ? (event.reason.message || String(event.reason)) : "Ошибка запроса";
+        showFatalError(reason);
+      });
+
+      function createDefaultClassData() {
+        return {
+          days: {
+            "Понедельник": [
+              { id: "l1", subject: "Русский язык", hw: "Параграф 18, упр. 112", hwNote: "", hwPhotos: [], important: false },
+              { id: "l2", subject: "Алгебра", hw: "№ 62 (а, б)", hwNote: "", hwPhotos: [], important: false }
+            ],
+            "Вторник": [], "Среда": [], "Четверг": [], "Пятница": []
+          },
+          completedHw: {},
+          announcements: [
+            { id: "a1", text: "7Б, с наступающим Новым годом! Здесь расписание, домашнее задание и важные заметки перед каникулами.", date: "Зима", pinned: false }
+          ],
+          notifications: []
+        };
+      }
+
+      let state = {
+        isEditor: false, currentClass: ACTIVE_CLASS, currentDay: getTodayWeekdayName(),
+        lastActiveDate: getLocalDateStamp(), activeTab: "schedule", updatedAt: 0, lastWriter: "",
+        classes: { "7Б": createDefaultClassData() }
+      };
+
+      function getClassState() {
+        state.currentClass = ACTIVE_CLASS;
+        if (!state.classes || typeof state.classes !== "object") state.classes = {};
+        if (!state.classes[ACTIVE_CLASS]) state.classes[ACTIVE_CLASS] = createDefaultClassData();
+        const cls = state.classes[ACTIVE_CLASS];
+        if (!cls.days || typeof cls.days !== "object") cls.days = createDefaultClassData().days;
+        DAYS.forEach(function (d) { if (!Array.isArray(cls.days[d])) cls.days[d] = []; });
+        if (!cls.completedHw || typeof cls.completedHw !== "object") cls.completedHw = {};
+        if (!Array.isArray(cls.announcements)) cls.announcements = [];
+        if (!Array.isArray(cls.notifications)) cls.notifications = [];
+        return cls;
+      }
+
+      function resetLessonCompletion(day, lessonId) {
+        const cls = getClassState();
+        if (cls.completedHw && lessonId) delete cls.completedHw[day + "::" + lessonId];
+      }
+
+      function clearHomeworkForPassedDays() {
+        const cls = getClassState();
+        const jsDay = getOmskNowObj().getUTCDay();
+        const passedCount = jsDay === 0 ? DAYS.length : Math.min(DAYS.length, Math.max(0, jsDay - 1));
+        for (let i = 0; i < passedCount; i++) {
+          const dayName = DAYS[i];
+          (cls.days[dayName] || []).forEach(function (lesson) {
+            lesson.hw = "";
+            lesson.hwNote = "";
+            lesson.hwPhotos = [];
+            lesson.important = false;
+            if (cls.completedHw && lesson.id) delete cls.completedHw[dayName + "::" + lesson.id];
+          });
+        }
+      }
+
+      function enforceDayRollover() {
+        const todayStamp = getLocalDateStamp(); const todayName = getTodayWeekdayName();
+        if (!state.lastActiveDate) { state.lastActiveDate = todayStamp; return false; }
+        if (state.lastActiveDate !== todayStamp) {
+          state.lastActiveDate = todayStamp; state.currentDay = todayName;
+          clearHomeworkForPassedDays();
+          return true;
+        }
+        return false;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== "string") return false;
+        return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(src) || /^https?:\/\//i.test(src);
+      }
+
+      function sanitizePhotosList(rawList, legacySingle) {
+        const list = Array.isArray(rawList) ? rawList : (rawList && typeof rawList === "object" ? Object.values(rawList) : []);
+        const combined = list.slice();
+        if (!combined.length && legacySingle) combined.push(legacySingle);
+        const clean = [];
+        for (let i = 0; i < combined.length && clean.length < MAX_HW_PHOTOS; i++) {
+          if (isSafeImageSrc(combined[i])) clean.push(combined[i]);
+        }
+        return clean;
+      }
+
+      function getLessonPhotos(lesson) {
+        if (!lesson || typeof lesson !== "object") return [];
+        lesson.hwPhotos = sanitizePhotosList(lesson.hwPhotos, lesson.hwPhoto);
+        return lesson.hwPhotos;
+      }
+
+      function openLightbox(src, labelText) {
+        if (!isSafeImageSrc(src)) return; vibratePattern(12);
+        const box = document.getElementById("photoLightbox");
+        const img = document.getElementById("lightboxImg");
+        const counter = document.getElementById("lightboxCounter");
+        if (!box || !img) return;
+        img.src = src;
+        if (counter) counter.textContent = labelText || "";
+        box.classList.remove("hidden");
+      }
+
+      function closeLightbox() {
+        const box = document.getElementById("photoLightbox");
+        const img = document.getElementById("lightboxImg");
+        const counter = document.getElementById("lightboxCounter");
+        if (!box) return;
+        box.classList.add("hidden");
+        if (img) img.removeAttribute("src");
+        if (counter) counter.textContent = "";
+      }
+
+      function triggerPhotoPicker(lessonId) {
+        pendingLessonIdForPhoto = lessonId || null;
+        const fileEl = document.getElementById("hwPhotoInput");
+        if (!fileEl) return;
+        try { fileEl.value = ""; } catch (e) {}
+        fileEl.click();
+      }
+
+      function compressImageFile(file, maxSide, quality) {
+        return new Promise(function (resolve, reject) {
+          if (!file) { reject(new Error("Файл не выбран.")); return; }
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              let width = img.width, height = img.height;
+              if (!width || !height) { reject(new Error("Пустое изображение.")); return; }
+              if (width > maxSide || height > maxSide) {
+                if (width >= height) { height = Math.max(1, Math.round((height * maxSide) / width)); width = maxSide; }
+                else { width = Math.max(1, Math.round((width * maxSide) / height)); height = maxSide; }
+              }
+              const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+              const ctx = canvas.getContext("2d"); if (!ctx) { reject(new Error("Не вышло сжать фото.")); return; }
+              ctx.drawImage(img, 0, 0, width, height);
+              try {
+                resolve(canvas.toDataURL("image/jpeg", quality));
+              } catch (canvasErr) {
+                resolve(String(ev.target.result || ""));
+              }
+            };
+            img.onerror = function () { reject(new Error("Формат фото не поддерживается браузером.")); };
+            img.src = ev.target.result;
+          };
+          reader.onerror = function () { reject(new Error("Файл не прочитался.")); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function compressImageFilesBatch(files, existingCount) {
+        const availableSlots = Math.max(0, MAX_HW_PHOTOS - (existingCount || 0));
+        if (availableSlots <= 0) {
+          return Promise.reject(new Error("Максимум 10 фото к одному заданию."));
+        }
+        const selectedFiles = Array.prototype.slice.call(files || []).slice(0, availableSlots);
+        if (!selectedFiles.length) {
+          return Promise.reject(new Error("Выбери хотя бы одно фото."));
+        }
+        return Promise.all(selectedFiles.map(function (f) {
+          return compressImageFile(f, 800, 0.65);
+        }));
+      }
+
+      function updateHwPhotoPreview() {
+        const box = document.getElementById("hwPhotoPreviewBox");
+        const countEl = document.getElementById("hwPhotoPreviewCount");
+        const grid = document.getElementById("hwPhotoPreviewGrid");
+        if (!box || !grid) return;
+        draftHwPhotos = sanitizePhotosList(draftHwPhotos);
+        if (!draftHwPhotos.length) {
+          grid.innerHTML = "";
+          box.classList.add("hidden");
+          return;
+        }
+        if (countEl) countEl.textContent = "Фото к Д/З: " + draftHwPhotos.length + " из " + MAX_HW_PHOTOS;
+        grid.innerHTML = "";
+        draftHwPhotos.forEach(function (src, idx) {
+          const item = document.createElement("div");
+          item.className = "photo-preview-item";
+          const img = document.createElement("img");
+          img.className = "photo-preview-img clickable-photo";
+          img.src = src;
+          img.alt = "Фото " + (idx + 1);
+          img.onclick = function () { openLightbox(src, "Фото " + (idx + 1) + " из " + draftHwPhotos.length); };
+          const remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "photo-tile-remove";
+          remBtn.textContent = "×";
+          remBtn.title = "Удалить фото";
+          remBtn.onclick = function (e) {
+            e.stopPropagation();
+            draftHwPhotos.splice(idx, 1);
+            updateHwPhotoPreview();
+            showToast("Фото удалено");
+          };
+          item.appendChild(img);
+          item.appendChild(remBtn);
+          grid.appendChild(item);
+        });
+        box.classList.remove("hidden");
+      }
+
+      function setSaveBadge(text, isError) {
+        const pill = document.getElementById("saveStatus"); const label = document.getElementById("saveStatusText");
+        if (!pill || !label) return; label.textContent = text; pill.classList.toggle("is-error", Boolean(isError));
+      }
+
+      function setFooterStatus(text) {
+        const el = document.getElementById("footerInfo"); if (el) el.textContent = text;
+      }
+
+      function normalizeList(rawList) {
+        if (Array.isArray(rawList)) return rawList.filter(Boolean);
+        if (rawList && typeof rawList === "object") return Object.values(rawList).filter(Boolean);
+        return [];
+      }
+
+      function sanitizeSingleClass(rawClass) {
+        const base = createDefaultClassData();
+        if (!rawClass || typeof rawClass !== "object") return base;
+        DAYS.forEach(function (d) {
+          base.days[d] = normalizeList(rawClass.days && rawClass.days[d]).map(function (item, i) {
+            return {
+              id: String(item.id || ("l_" + ACTIVE_CLASS + "_" + d + "_" + i)),
+              subject: String(item.subject || ""), hw: String(item.hw || ""), hwNote: String(item.hwNote || ""),
+              hwPhotos: sanitizePhotosList(item.hwPhotos, item.hwPhoto || item.photo || ""),
+              important: Boolean(item.important)
+            };
+          });
+        });
+        if (rawClass.completedHw && typeof rawClass.completedHw === "object") {
+          const cleanDone = {};
+          Object.keys(rawClass.completedHw).forEach(function (k) { if (rawClass.completedHw[k]) cleanDone[k] = true; });
+          base.completedHw = cleanDone;
+        }
+        if (rawClass.announcements !== undefined) {
+          base.announcements = normalizeList(rawClass.announcements).map(function (item, i) {
+            return { id: String(item.id || ("a_" + ACTIVE_CLASS + "_" + i)), text: String(item.text || ""), date: String(item.date || ""), pinned: Boolean(item.pinned) };
+          });
+        }
+        if (rawClass.notifications !== undefined) {
+          base.notifications = normalizeList(rawClass.notifications).map(function (item, i) {
+            const safeType = ["announcements", "pinned"].includes(item.type) ? item.type : "announcements";
+            return { id: String(item.id || ("n_" + ACTIVE_CLASS + "_" + i)), type: safeType, text: String(item.text || "") };
+          });
+        }
+        return base;
+      }
+
+      function parseStateObject(parsed) {
+        if (!parsed || typeof parsed !== "object") return null;
+        const sourceClasses = parsed.classes && typeof parsed.classes === "object" ? parsed.classes : {};
+        return {
+          isEditor: false, currentClass: ACTIVE_CLASS,
+          currentDay: DAYS.includes(parsed.currentDay) ? parsed.currentDay : getTodayWeekdayName(),
+          lastActiveDate: typeof parsed.lastActiveDate === "string" && parsed.lastActiveDate ? parsed.lastActiveDate : getLocalDateStamp(),
+          activeTab: "schedule",
+          updatedAt: typeof parsed.updatedAt === "number" && Number.isFinite(parsed.updatedAt) ? parsed.updatedAt : 0,
+          lastWriter: typeof parsed.lastWriter === "string" ? parsed.lastWriter : "",
+          classes: { "7Б": sanitizeSingleClass(sourceClasses["7Б"] || parsed) }
+        };
+      }
+
+      function parseStateString(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        try { return parseStateObject(JSON.parse(raw)); } catch (err) { return null; }
+      }
+
+      function getSerializableState() {
+        return {
+          currentClass: ACTIVE_CLASS, currentDay: state.currentDay,
+          lastActiveDate: state.lastActiveDate || getLocalDateStamp(), activeTab: "schedule",
+          updatedAt: state.updatedAt, lastWriter: state.lastWriter,
+          classes: { "7Б": getClassState() }
+        };
+      }
+
+      function markCurrentAnnouncementsSeen() {
+        const cls = getClassState();
+        (cls.announcements || []).forEach(function (a) { if (a && a.id) seenAnnouncementIds.add(String(a.id)); });
+        saveSeenAnnouncements(); hasInitializedSeenAnnouncements = true;
+      }
+
+      function markCurrentNotificationsSeen() {
+        const cls = getClassState();
+        (cls.notifications || []).forEach(function (n) { if (n && n.id) seenNotifIds.add(String(n.id)); });
+        saveSeenNotifs(); hasInitializedSeenNotifs = true;
+      }
+
+      function loadLocalState() {
+        const candidates = [];
+        if (memoryFallbackState) { const fromMem = parseStateString(memoryFallbackState); if (fromMem) candidates.push(fromMem); }
+        try { const v3 = parseStateString(window.localStorage.getItem(STORAGE_KEY)); if (v3) candidates.push(v3); } catch (err) {}
+        LEGACY_STORAGE_KEYS.forEach(function (key) {
+          try { const legacy = parseStateString(window.localStorage.getItem(key)); if (legacy) candidates.push(legacy); } catch (err) {}
+        });
+        try {
+          if (typeof window.name === "string" && window.name.indexOf(NAME_PREFIX) === 0) {
+            const fromName = parseStateString(window.name.slice(NAME_PREFIX.length));
+            if (fromName) candidates.push(fromName);
+          }
+        } catch (err) {}
+        if (candidates.length) { candidates.sort(function (a, b) { return b.updatedAt - a.updatedAt; }); state = candidates[0]; }
+        state.isEditor = false; state.currentClass = ACTIVE_CLASS; state.activeTab = "schedule";
+        enforceDayRollover(); markCurrentAnnouncementsSeen(); markCurrentNotificationsSeen();
+        unreadAnnCount = 0; unreadNotifCount = 0; updateMessageBadges();
+      }
+
+      function writeLocalBackup(serialized) {
+        memoryFallbackState = serialized; let ok = true;
+        try { window.localStorage.setItem(STORAGE_KEY, serialized); } catch (err) {
+          ok = false;
+          try {
+            const slimObj = JSON.parse(serialized);
+            if (slimObj && slimObj.classes && slimObj.classes["7Б"] && slimObj.classes["7Б"].days) {
+              DAYS.forEach(function (d) { (slimObj.classes["7Б"].days[d] || []).forEach(function (l) { l.hwPhotos = []; l.hwPhoto = ""; }); });
+              window.localStorage.setItem(STORAGE_KEY, JSON.stringify(slimObj)); ok = true;
+            }
+          } catch (e2) {}
+        }
+        try { if (serialized.length < 1800000) window.name = NAME_PREFIX + serialized; } catch (err) {}
+        return ok;
+      }
+
+      function triggerSystemNotification(title, body) {
+        const opts = {
+          body: body, icon: renderedBrandIconUrl || undefined,
+          tag: "klass-7b-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5), renotify: true
+        };
+        showPushOverlayToast(title, body); playNotifChime(); vibratePattern([18, 40, 18]);
+
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        try { new Notification(title, opts); } catch (err) {}
+        if (swRegistration && typeof swRegistration.showNotification === "function") swRegistration.showNotification(title, opts).catch(function () {});
+        try {
+          if (swRegistration && swRegistration.active && typeof swRegistration.active.postMessage === "function") {
+            swRegistration.active.postMessage({ type: "NOTIFY_BG", title: title, body: body, tag: opts.tag });
+          }
+        } catch (e) {}
+      }
+
+      function recordEventNotification(type, text, showBrowserPush) {
+        const safeType = ["announcements", "pinned"].includes(type) ? type : "announcements";
+        if (!notifPrefs[safeType]) return;
+        const cls = getClassState();
+        const entryId = "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        seenNotifIds.add(entryId); saveSeenNotifs();
+        cls.notifications.unshift({ id: entryId, type: safeType, text: text + " (" + formatOmskTime() + " Омск)" });
+        cls.notifications = cls.notifications.slice(0, 50);
+        if (showBrowserPush) triggerSystemNotification("7Б класс · Омск", text);
+      }
+
+      function recordAnnouncementNotification(text, announcementId, showBrowserPush) {
+        if (announcementId) { seenAnnouncementIds.add(String(announcementId)); saveSeenAnnouncements(); }
+        recordEventNotification("announcements", "Объявление (7Б): " + text, showBrowserPush);
+      }
+
+      function mergeNotifications(localList, remoteList) {
+        const map = new Map();
+        (Array.isArray(localList) ? localList : []).forEach(function (n) { if (n && n.id) map.set(String(n.id), n); });
+        (Array.isArray(remoteList) ? remoteList : []).forEach(function (n) { if (n && n.id && !map.has(String(n.id))) map.set(String(n.id), n); });
+        return Array.from(map.values()).slice(0, 50);
+      }
+
+      function applyRemotePayload(remoteRaw, isInitial) {
+        if (!remoteRaw) {
+          if (isInitial) saveState(false);
+          else setSaveBadge(isLiveStreamConnected ? "Live · Сохранено" : "Сохранено");
+          return;
+        }
+        const remote = parseStateObject(remoteRaw);
+        if (!remote) return;
+
+        const remoteCls = remote.classes[ACTIVE_CLASS];
+        const remoteAnnouncements = (remoteCls && remoteCls.announcements) || [];
+        const remoteNotifs = (remoteCls && remoteCls.notifications) || [];
+        const localCls = getClassState();
+        const mergedNotifs = mergeNotifications(localCls.notifications, remoteNotifs);
+
+        const isFromOtherClient = remote.lastWriter && remote.lastWriter !== CLIENT_ID;
+        const shouldApplyRemote = !state.isEditor && (isInitial || remote.updatedAt > state.updatedAt || isFromOtherClient);
+
+        if (shouldApplyRemote) {
+          const keepDay = state.currentDay; const keepTab = state.activeTab;
+          state = remote; state.isEditor = false; state.currentClass = ACTIVE_CLASS;
+          state.currentDay = !isInitial && DAYS.includes(keepDay) ? keepDay : state.currentDay;
+          state.activeTab = !isInitial && TAB_IDS.includes(keepTab) ? keepTab : "schedule";
+          enforceDayRollover(); getClassState().notifications = mergedNotifs;
+
+          if (!isInitial && hasInitializedSeenAnnouncements) {
+            remoteAnnouncements.forEach(function (ann) {
+              if (ann && ann.id && !seenAnnouncementIds.has(String(ann.id))) {
+                seenAnnouncementIds.add(String(ann.id));
+                if (state.activeTab !== "announcements" || document.hidden) unreadAnnCount += 1;
+                if (notifPrefs.announcements) triggerSystemNotification("7Б класс · Объявление", ann.text);
+              }
+            });
+            saveSeenAnnouncements();
+          }
+          if (!isInitial && hasInitializedSeenNotifs && isFromOtherClient) {
+            remoteNotifs.forEach(function (n) {
+              if (n && n.id && !seenNotifIds.has(String(n.id))) {
+                seenNotifIds.add(String(n.id));
+                if (state.activeTab !== "notifications" || document.hidden) unreadNotifCount += 1;
+                const nType = n.type || "announcements";
+                if (notifPrefs[nType] !== false) triggerSystemNotification("7Б класс", n.text);
+              }
+            });
+            saveSeenNotifs();
+          }
+          if (state.activeTab === "announcements" && !document.hidden) unreadAnnCount = 0;
+          if (state.activeTab === "notifications" && !document.hidden) unreadNotifCount = 0;
+          markCurrentAnnouncementsSeen(); markCurrentNotificationsSeen(); updateMessageBadges();
+          writeLocalBackup(JSON.stringify(getSerializableState())); render();
+        } else {
+          localCls.notifications = mergedNotifs;
+          markCurrentAnnouncementsSeen(); markCurrentNotificationsSeen(); updateMessageBadges();
+          if (state.activeTab === "notifications") renderNotifications();
+        }
+
+        const omskNowStr = formatOmskTime() + " Омск";
+        setSaveBadge(isLiveStreamConnected ? "Live · Сохранено" : "Сохранено");
+        setFooterStatus((isLiveStreamConnected ? "Live-связь активна · " : "Облако · ") + omskNowStr);
+      }
+
+      function flushCloudQueue() {
+        if (isCloudPushInFlight || !hasPendingCloudWrite) return;
+        isCloudPushInFlight = true; hasPendingCloudWrite = false;
+        const payload = JSON.stringify(getSerializableState());
+
+        fetch(DB_URL, { method: "PUT", headers: { "Content-Type": "application/json" }, body: payload, cache: "no-store" })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const omskNowStr = formatOmskTime() + " Омск";
+            setSaveBadge(isLiveStreamConnected ? "Live · Сохранено" : "Сохранено");
+            setFooterStatus((isLiveStreamConnected ? "Live-обновление отправлено · " : "Облако обновилось · ") + omskNowStr);
+          })
+          .catch(function (err) {
+            hasPendingCloudWrite = true; setSaveBadge("Только здесь", true);
+            setFooterStatus("Облако не ответило: " + (err && err.message ? err.message : "нет сети"));
+          })
+          .finally(function () {
+            isCloudPushInFlight = false;
+            if (hasPendingCloudWrite) { if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(flushCloudQueue, 500); }
+          });
+      }
+
+      function scheduleCloudPush() {
+        hasPendingCloudWrite = true; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(flushCloudQueue, 120);
+      }
+
+      function saveState(skipCloud) {
+        state.currentClass = ACTIVE_CLASS;
+        if (!state.lastActiveDate) state.lastActiveDate = getLocalDateStamp();
+        state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1); state.lastWriter = CLIENT_ID;
+        const serialized = JSON.stringify(getSerializableState()); const localOk = writeLocalBackup(serialized);
+
+        if (!skipCloud) { setSaveBadge("Live · Отправка..."); scheduleCloudPush(); }
+        else if (localOk) { setSaveBadge(isLiveStreamConnected ? "Live · Сохранено" : "Сохранено"); }
+        else { setSaveBadge("В памяти", true); }
+      }
+
+      function pullFromCloud(initial) {
+        if (isCloudPullInFlight || hasPendingCloudWrite) { if (initial) dismissSplashScreen(); return; }
+        isCloudPullInFlight = true;
+        const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const reqTimeout = controller ? setTimeout(function () { try { controller.abort(); } catch (e) {} }, 2500) : null;
+
+        fetch(DB_URL + "?t=" + Date.now(), { cache: "no-store", signal: controller ? controller.signal : undefined })
+          .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+          .then(function (remoteRaw) { applyRemotePayload(remoteRaw, Boolean(initial)); })
+          .catch(function (err) {
+            if (initial) setSaveBadge("Только здесь", true);
+            setFooterStatus("Пока без облака: " + (err && err.message ? err.message : "нет сети"));
+          })
+          .finally(function () {
+            if (reqTimeout) clearTimeout(reqTimeout); isCloudPullInFlight = false;
+            if (initial) dismissSplashScreen(); if (hasPendingCloudWrite) flushCloudQueue();
+          });
+      }
+
+      function startLiveStream() {
+        if (typeof EventSource === "undefined") return;
+        if (liveEventSource) { try { liveEventSource.close(); } catch (e) {} liveEventSource = null; }
+        try {
+          const es = new EventSource(DB_URL); liveEventSource = es;
+          es.addEventListener("open", function () {
+            isLiveStreamConnected = true;
+            if (!hasPendingCloudWrite && !isCloudPushInFlight) setSaveBadge("Live · Сохранено");
+            setFooterStatus("Live-поток подключён · " + formatOmskTime() + " Омск");
+          });
+          es.addEventListener("put", function (ev) {
+            if (!ev || !ev.data || hasPendingCloudWrite || isCloudPushInFlight) return;
+            try {
+              const msg = JSON.parse(ev.data);
+              if (msg && msg.path === "/" && msg.data) applyRemotePayload(msg.data, false);
+              else if (msg && msg.path && msg.path !== "/") pullFromCloud(false);
+            } catch (e) {}
+          });
+          es.addEventListener("patch", function (ev) {
+            if (!ev || !ev.data || hasPendingCloudWrite || isCloudPushInFlight) return;
+            pullFromCloud(false);
+          });
+          es.onerror = function () {
+            isLiveStreamConnected = false; try { es.close(); } catch (e) {} liveEventSource = null;
+            if (liveReconnectTimer) clearTimeout(liveReconnectTimer); liveReconnectTimer = setTimeout(startLiveStream, 3000);
+          };
+        } catch (err) { isLiveStreamConnected = false; }
+      }
+
+      function startBackgroundSyncLoop() {
+        if (backgroundPollTimer) clearInterval(backgroundPollTimer);
+        backgroundPollTimer = setInterval(function () {
+          if (enforceDayRollover()) { saveState(false); if (!document.hidden) render(); }
+          pullFromCloud(false);
+        }, document.hidden ? 5000 : 12000);
+      }
+
+      function renderStatsSummary() {
+        const box = document.getElementById("statsSummaryBox"); if (!box) return;
+        const cls = getClassState(); let totalLessons = 0, totalHw = 0;
+        DAYS.forEach(function (d) {
+          const arr = cls.days[d] || []; totalLessons += arr.length;
+          arr.forEach(function (l) {
+            const photos = getLessonPhotos(l);
+            if ((l.hw && l.hw.trim()) || photos.length > 0) totalHw += 1;
+          });
+        });
+        const kb = (new Blob([JSON.stringify(getSerializableState())]).size / 1024).toFixed(1);
+        box.innerHTML = '<span class="summary-chip">Всего уроков: ' + totalLessons + '</span><span class="summary-chip">Всего домашних заданий: ' + totalHw + '</span><span class="summary-chip">Данные: ' + kb + " КБ</span>";
+      }
+
+      function buildDayButtons(barId) {
+        const bar = document.getElementById(barId); if (!bar) return; bar.innerHTML = "";
+        DAYS.forEach(function (day) {
+          const btn = document.createElement("button"); btn.type = "button";
+          btn.className = "day-btn" + (day === state.currentDay ? " active" : "");
+          btn.setAttribute("role", "tab"); btn.setAttribute("aria-selected", day === state.currentDay ? "true" : "false");
+          btn.textContent = day;
+          btn.onclick = function () { vibratePattern(10); activeLessonEdit = null; state.currentDay = day; saveState(true); render(); };
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderDays() { buildDayButtons("daysBar"); }
+
+      function updateDayHwProgress(lessons) {
+        const progressEl = document.getElementById("hwProgress");
+        const progressBar = document.getElementById("hwProgressBar");
+        if (!progressEl || !progressBar) return;
+        const cls = getClassState();
+        const hwLessons = (lessons || []).filter(function (l) {
+          const photos = getLessonPhotos(l);
+          return Boolean((l.hw && l.hw.trim()) || photos.length > 0);
+        });
+        const total = hwLessons.length;
+        let done = 0;
+        hwLessons.forEach(function (l) {
+          if (cls.completedHw[state.currentDay + "::" + l.id]) done += 1;
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressBar.style.width = pct + "%";
+        progressEl.textContent = "Д/З: " + done + " из " + total + " (" + pct + "%)";
+      }
+
+      function renderSchedule() {
+        const cls = getClassState(); const container = document.getElementById("lessonsContainer");
+        const summaryBar = document.getElementById("daySummaryBar"); if (!container) return;
+        const lessons = cls.days[state.currentDay] || [];
+        updateDayHwProgress(lessons);
+        if (summaryBar) summaryBar.innerHTML = '<span class="summary-chip">Уроков: ' + lessons.length + "</span>";
+        if (!lessons.length) { container.innerHTML = '<p class="empty-state">На этот день уроков не добавили — можно отдыхать.</p>'; return; }
+
+        container.innerHTML = "";
+        lessons.forEach(function (lesson, displayIdx) {
+          const lessonId = lesson.id;
+          const hwKey = state.currentDay + "::" + lessonId;
+          const photos = getLessonPhotos(lesson);
+          const hasHw = Boolean((lesson.hw && lesson.hw.trim()) || photos.length > 0);
+          const isHwDone = hasHw && Boolean(cls.completedHw[hwKey]);
+
+          const card = document.createElement("div");
+          card.className = "lesson-card" + (lesson.important ? " is-important" : "") + (isHwDone ? " is-done-hw" : "") + (uiPrefs.compactCards ? " is-compact" : "");
+
+          const info = document.createElement("div"); info.className = "lesson-info";
+          const tags = [];
+          if (lesson.hwNote) tags.push('<span class="meta-tag is-note">' + escapeHtml(lesson.hwNote) + "</span>");
+          if (photos.length > 0) tags.push('<span class="meta-tag">Фото: ' + photos.length + "/" + MAX_HW_PHOTOS + "</span>");
+          const photoHintHtml = (photos.length > 0 && uiPrefs.showPhotoHints) ? '<span class="photo-hint">Нажми на фото, чтобы открыть крупнее</span>' : "";
+          const numPrefix = uiPrefs.showLessonNumbers ? ((displayIdx + 1) + ". ") : "";
+          const importantBadge = lesson.important ? '<span class="meta-tag is-important">Важное</span>' : "";
+
+          let hwBlock = '<div class="lesson-hw">';
+          if (hasHw) {
+            hwBlock += '<div class="lesson-hw-top">' +
+              '<input class="lesson-hw-check" type="checkbox" data-hw-key="' + escapeHtml(hwKey) + '"' + (isHwDone ? " checked" : "") + ' aria-label="Отметить домашнее задание выполненным" />' +
+              '<div class="' + (isHwDone ? "hw-done" : "") + '" style="flex:1;min-width:0;overflow-wrap:anywhere;">' +
+              '<span class="lesson-hw-label">Домашнее задание:</span> ' +
+              escapeHtml((lesson.hw && lesson.hw.trim()) ? lesson.hw.trim() : "Задание на фото") +
+              "</div></div>";
+          } else {
+            hwBlock += '<span class="lesson-hw-label">Домашнее задание:</span> <span class="subtitle" style="display:inline;">ничего не задано</span>';
+          }
+          hwBlock += '<div class="lesson-photos-slot"></div>' + photoHintHtml + "</div>";
+
+          info.innerHTML =
+            '<div class="lesson-title-row"><span class="lesson-title">' + numPrefix + escapeHtml(lesson.subject || "Урок") + "</span>" + importantBadge + "</div>" +
+            (tags.length ? '<div class="lesson-meta-row">' + tags.join("") + "</div>" : "") +
+            hwBlock;
+
+          const photosSlot = info.querySelector(".lesson-photos-slot");
+          if (photosSlot && photos.length > 0) {
+            const gallery = document.createElement("div");
+            gallery.className = "photos-gallery";
+            photos.forEach(function (src, pIdx) {
+              const tile = document.createElement("div");
+              tile.className = "photo-tile";
+              const img = document.createElement("img");
+              img.className = "attach-photo clickable-photo";
+              img.src = src;
+              img.alt = "Фото " + (pIdx + 1) + " к домашнему заданию";
+              img.onclick = function () { openLightbox(src, "Фото " + (pIdx + 1) + " из " + photos.length); };
+              tile.appendChild(img);
+              if (state.isEditor) {
+                const delOneBtn = document.createElement("button");
+                delOneBtn.type = "button";
+                delOneBtn.className = "photo-tile-remove";
+                delOneBtn.textContent = "×";
+                delOneBtn.title = "Удалить фото";
+                delOneBtn.onclick = function (e) {
+                  e.stopPropagation();
+                  vibratePattern(14);
+                  photos.splice(pIdx, 1);
+                  lesson.hwPhotos = photos;
+                  saveState(false);
+                  render();
+                  showToast("Фото удалено");
+                };
+                tile.appendChild(delOneBtn);
+              }
+              gallery.appendChild(tile);
+            });
+            photosSlot.appendChild(gallery);
+          }
+
+          const hwCheckbox = info.querySelector(".lesson-hw-check");
+          if (hwCheckbox) {
+            hwCheckbox.onchange = function () {
+              vibratePattern(hwCheckbox.checked ? [12, 24, 18] : 12);
+              if (hwCheckbox.checked) cls.completedHw[hwKey] = true;
+              else delete cls.completedHw[hwKey];
+              saveState(false);
+              renderSchedule();
+            };
+          }
+
+          card.appendChild(info);
+
+          if (state.isEditor) {
+            if (activeLessonEdit && activeLessonEdit.lessonId === lessonId) {
+              const editBox = document.createElement("div"); editBox.className = "inline-edit-box";
+              if (activeLessonEdit.mode === "subject") {
+                const lbl = document.createElement("div"); lbl.className = "inline-edit-label"; lbl.textContent = "Название предмета";
+                const inp = document.createElement("input"); inp.type = "text"; inp.value = lesson.subject || "";
+                const actionRow = document.createElement("div"); actionRow.className = "row"; actionRow.style.marginTop = "0";
+                const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "sm"; saveBtn.textContent = "Сохранить";
+                saveBtn.onclick = function () {
+                  const nextSubj = inp.value.trim();
+                  if (!nextSubj) { showToast("Введите название предмета"); inp.focus(); return; }
+                  vibratePattern(12); lesson.subject = nextSubj; activeLessonEdit = null;
+                  saveState(false); render(); showToast("Предмет обновлён");
+                };
+                const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "secondary sm"; cancelBtn.textContent = "Отмена";
+                cancelBtn.onclick = function () { activeLessonEdit = null; render(); };
+                actionRow.appendChild(saveBtn); actionRow.appendChild(cancelBtn);
+                editBox.appendChild(lbl); editBox.appendChild(inp); editBox.appendChild(actionRow);
+              } else if (activeLessonEdit.mode === "hw") {
+                const lbl = document.createElement("div"); lbl.className = "inline-edit-label"; lbl.textContent = "Домашнее задание и пометка";
+                const hwInp = document.createElement("input"); hwInp.type = "text"; hwInp.value = lesson.hw || ""; hwInp.placeholder = "Текст домашнего задания";
+                const noteInp = document.createElement("input"); noteInp.type = "text"; noteInp.value = lesson.hwNote || ""; noteInp.placeholder = "Пометка / срок";
+                const impLabel = document.createElement("label"); impLabel.className = "notif-toggle"; impLabel.style.margin = "0";
+                const impCb = document.createElement("input"); impCb.type = "checkbox"; impCb.checked = Boolean(lesson.important);
+                const impSpan = document.createElement("span"); impSpan.textContent = "Важное";
+                impLabel.appendChild(impCb); impLabel.appendChild(impSpan);
+
+                const actionRow = document.createElement("div"); actionRow.className = "row"; actionRow.style.marginTop = "0";
+                const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "sm"; saveBtn.textContent = "Сохранить";
+                saveBtn.onclick = function () {
+                  vibratePattern(12); lesson.hw = hwInp.value.trim(); lesson.hwNote = noteInp.value.trim(); lesson.important = Boolean(impCb.checked);
+                  activeLessonEdit = null; resetLessonCompletion(state.currentDay, lesson.id);
+                  saveState(false); render(); showToast("Домашнее задание сохранено");
+                };
+                const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "secondary sm"; cancelBtn.textContent = "Отмена";
+                cancelBtn.onclick = function () { activeLessonEdit = null; render(); };
+                actionRow.appendChild(saveBtn); actionRow.appendChild(cancelBtn);
+                editBox.appendChild(lbl); editBox.appendChild(hwInp); editBox.appendChild(noteInp); editBox.appendChild(impLabel); editBox.appendChild(actionRow);
+              } else if (activeLessonEdit.mode === "move") {
+                const lbl = document.createElement("div"); lbl.className = "inline-edit-label"; lbl.textContent = "Выберите день для переноса урока";
+                const sel = document.createElement("select");
+                DAYS.forEach(function (d) {
+                  const opt = document.createElement("option"); opt.value = d; opt.textContent = d;
+                  if (d === state.currentDay) opt.selected = true; sel.appendChild(opt);
+                });
+                const actionRow = document.createElement("div"); actionRow.className = "row"; actionRow.style.marginTop = "0";
+                const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "sm"; saveBtn.textContent = "Перенести";
+                saveBtn.onclick = function () {
+                  const targetDay = sel.value; activeLessonEdit = null;
+                  if (!DAYS.includes(targetDay) || targetDay === state.currentDay) { render(); return; }
+                  const curIdx = lessons.findIndex(function (l) { return l.id === lessonId; });
+                  if (curIdx === -1) return;
+                  vibratePattern(14); resetLessonCompletion(state.currentDay, lesson.id);
+                  const removed = lessons.splice(curIdx, 1)[0]; cls.days[targetDay].push(removed); state.currentDay = targetDay;
+                  saveState(false); render(); showToast("Урок перенесён на " + targetDay);
+                };
+                const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "secondary sm"; cancelBtn.textContent = "Отмена";
+                cancelBtn.onclick = function () { activeLessonEdit = null; render(); };
+                actionRow.appendChild(saveBtn); actionRow.appendChild(cancelBtn);
+                editBox.appendChild(lbl); editBox.appendChild(sel); editBox.appendChild(actionRow);
+              }
+              card.appendChild(editBox);
+            }
+
+            const actions = document.createElement("div"); actions.className = "lesson-actions";
+            const editLessonBtn = document.createElement("button"); editLessonBtn.type = "button"; editLessonBtn.className = "secondary sm"; editLessonBtn.textContent = "Предмет";
+            editLessonBtn.onclick = function () { vibratePattern(10); activeLessonEdit = { lessonId: lessonId, mode: "subject" }; render(); };
+            const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "secondary sm"; editBtn.textContent = "Изменить домашнее задание";
+            editBtn.onclick = function () { vibratePattern(10); activeLessonEdit = { lessonId: lessonId, mode: "hw" }; render(); };
+            const impBtn = document.createElement("button"); impBtn.type = "button"; impBtn.className = "secondary sm";
+            impBtn.textContent = lesson.important ? "Снять «Важное»" : "Важное";
+            impBtn.onclick = function () {
+              vibratePattern(12); lesson.important = !lesson.important;
+              saveState(false); render(); showToast(lesson.important ? "Отмечено как важное" : "Отметка «Важное» снята");
+            };
+            const clearHwBtn = document.createElement("button"); clearHwBtn.type = "button"; clearHwBtn.className = "secondary sm"; clearHwBtn.textContent = "Очистить домашнее задание";
+            clearHwBtn.onclick = function () {
+              vibratePattern(12);
+              if (activeLessonEdit && activeLessonEdit.lessonId === lessonId) activeLessonEdit = null;
+              lesson.hw = ""; lesson.hwNote = ""; lesson.important = false; resetLessonCompletion(state.currentDay, lesson.id);
+              saveState(false); render(); showToast("Домашнее задание очищено");
+            };
+            const moveDayBtn = document.createElement("button"); moveDayBtn.type = "button"; moveDayBtn.className = "secondary sm"; moveDayBtn.textContent = "Перенести на день";
+            moveDayBtn.onclick = function () { vibratePattern(10); activeLessonEdit = { lessonId: lessonId, mode: "move" }; render(); };
+            const dupBtn = document.createElement("button"); dupBtn.type = "button"; dupBtn.className = "secondary sm"; dupBtn.textContent = "Дублировать";
+            dupBtn.onclick = function () {
+              const curIdx = lessons.findIndex(function (l) { return l.id === lessonId; });
+              if (curIdx === -1) return; vibratePattern(12);
+              lessons.splice(curIdx + 1, 0, Object.assign({}, lesson, {
+                id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                hwPhotos: getLessonPhotos(lesson).slice()
+              }));
+              saveState(false); render(); showToast("Урок продублирован");
+            };
+            const photoBtn = document.createElement("button"); photoBtn.type = "button"; photoBtn.className = "secondary sm";
+            photoBtn.textContent = photos.length > 0
+              ? ("Добавить фото (" + photos.length + "/" + MAX_HW_PHOTOS + ")")
+              : "Фото к Д/З (до 10)";
+            photoBtn.onclick = function () {
+              if (photos.length >= MAX_HW_PHOTOS) {
+                showToast("Уже добавлено максимум " + MAX_HW_PHOTOS + " фото");
+                return;
+              }
+              triggerPhotoPicker(lessonId);
+            };
+
+            actions.appendChild(editLessonBtn); actions.appendChild(editBtn); actions.appendChild(impBtn); actions.appendChild(clearHwBtn);
+            actions.appendChild(moveDayBtn); actions.appendChild(dupBtn); actions.appendChild(photoBtn);
+
+            if (photos.length > 0) {
+              const remPhotoBtn = document.createElement("button"); remPhotoBtn.type = "button"; remPhotoBtn.className = "secondary sm"; remPhotoBtn.textContent = "Убрать все фото";
+              remPhotoBtn.onclick = function () { vibratePattern(14); lesson.hwPhotos = []; lesson.hwPhoto = ""; saveState(false); render(); showToast("Фото удалены"); };
+              actions.appendChild(remPhotoBtn);
+            }
+
+            const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger sm"; delBtn.textContent = "Удалить";
+            delBtn.onclick = function () {
+              const curIdx = lessons.findIndex(function (l) { return l.id === lessonId; });
+              if (curIdx === -1) return; vibratePattern([14, 30, 14]);
+              if (activeLessonEdit && activeLessonEdit.lessonId === lessonId) activeLessonEdit = null;
+              resetLessonCompletion(state.currentDay, lesson.id); lessons.splice(curIdx, 1);
+              saveState(false); render(); showToast("Урок удалён");
+            };
+            actions.appendChild(delBtn); card.appendChild(actions);
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      function renderAnnouncements() {
+        const cls = getClassState(); const container = document.getElementById("announcementsContainer"); if (!container) return;
+        const list = cls.announcements || [];
+        if (!list.length) { container.innerHTML = '<p class="empty-state">Объявлений пока нет.</p>'; return; }
+
+        const pinnedFirst = list
+          .map(function (item, idx) { return { item: item, idx: idx }; })
+          .sort(function (a, b) {
+            const pa = a.item.pinned ? 1 : 0, pb = b.item.pinned ? 1 : 0;
+            return pa !== pb ? pb - pa : a.idx - b.idx;
+          });
+
+        container.innerHTML = "";
+        pinnedFirst.forEach(function (entry) {
+          const item = entry.item; const div = document.createElement("div"); div.className = "news-item" + (item.pinned ? " is-pinned" : "");
+          div.innerHTML = (item.pinned ? '<span class="pin-badge">Закреплено</span>' : "") + "<div>" + escapeHtml(item.text) + '</div><div class="news-date">' + escapeHtml(item.date || "") + "</div>";
+
+          if (state.isEditor) {
+            if (activeNewsEditId === item.id) {
+              const editBox = document.createElement("div"); editBox.className = "inline-edit-box";
+              const inp = document.createElement("input"); inp.type = "text"; inp.value = item.text || "";
+              const actionRow = document.createElement("div"); actionRow.className = "row"; actionRow.style.marginTop = "0";
+              const saveBtn = document.createElement("button"); saveBtn.type = "button"; saveBtn.className = "sm"; saveBtn.textContent = "Сохранить";
+              saveBtn.onclick = function () {
+                const cleaned = inp.value.trim();
+                if (!cleaned) { showToast("Введите текст объявления"); inp.focus(); return; }
+                vibratePattern(12); item.text = cleaned; activeNewsEditId = null;
+                saveState(false); renderAnnouncements(); showToast("Объявление обновлено");
+              };
+              const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "secondary sm"; cancelBtn.textContent = "Отмена";
+              cancelBtn.onclick = function () { activeNewsEditId = null; renderAnnouncements(); };
+              actionRow.appendChild(saveBtn); actionRow.appendChild(cancelBtn); editBox.appendChild(inp); editBox.appendChild(actionRow); div.appendChild(editBox);
+            }
+
+            const btnRow = document.createElement("div"); btnRow.className = "row";
+            const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "secondary sm"; editBtn.textContent = "Изменить";
+            editBtn.onclick = function () { vibratePattern(10); activeNewsEditId = item.id; renderAnnouncements(); };
+            const pinBtn = document.createElement("button"); pinBtn.type = "button"; pinBtn.className = "secondary sm"; pinBtn.textContent = item.pinned ? "Открепить" : "Закрепить";
+            pinBtn.onclick = function () {
+              vibratePattern(12); item.pinned = !item.pinned;
+              recordEventNotification("pinned", (item.pinned ? "Закреплено объявление: " : "Откреплено объявление: ") + item.text, true);
+              saveState(false); renderAnnouncements(); showToast(item.pinned ? "Объявление закреплено" : "Объявление откреплено");
+            };
+            const delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "danger sm"; delBtn.textContent = "Удалить";
+            delBtn.onclick = function () {
+              const curIdx = list.findIndex(function (a) { return a.id === item.id; });
+              if (curIdx === -1) return; vibratePattern([14, 30, 14]);
+              if (activeNewsEditId === item.id) activeNewsEditId = null;
+              list.splice(curIdx, 1); markCurrentAnnouncementsSeen(); saveState(false); renderAnnouncements(); showToast("Объявление удалено");
+            };
+            btnRow.appendChild(editBtn); btnRow.appendChild(pinBtn); btnRow.appendChild(delBtn); div.appendChild(btnRow);
+          }
+          container.appendChild(div);
+        });
+      }
+
+      function renderNotifications() {
+        syncNotifPrefsUI(); updatePushStatusUI();
+        const cls = getClassState(); const container = document.getElementById("notificationsContainer"); const heading = document.getElementById("notifHeading");
+        if (!container) return; const list = cls.notifications || [];
+        if (heading) heading.textContent = list.length ? ("Уведомления (" + list.length + ")") : "Уведомления";
+        if (!list.length) { container.innerHTML = '<p class="empty-state">Уведомлений пока нет. Нажмите «Тест» для проверки.</p>'; return; }
+        container.innerHTML = list.map(function (n) { return '<div class="notif-item">' + escapeHtml(n.text) + "</div>"; }).join("");
+      }
+
+      function syncAdminModalUI() {
+        const lockedBox = document.getElementById("adminLockedBox");
+        const controlsBox = document.getElementById("adminControlsBox");
+        if (lockedBox) lockedBox.classList.toggle("hidden", state.isEditor);
+        if (controlsBox) controlsBox.classList.toggle("hidden", !state.isEditor);
+
+        const partyBtn = document.getElementById("togglePartyBtn");
+        if (partyBtn) partyBtn.textContent = isPartyActive ? "Остановить вечеринку" : "Запустить вечеринку (лазеры и огни)";
+        const strobeBtn = document.getElementById("toggleStrobeBtn");
+        if (strobeBtn) strobeBtn.textContent = isStrobeActive ? "Выключить стробоскоп" : "Включить стробоскоп";
+      }
+
+      function setPartyMode(active) {
+        isPartyActive = Boolean(active);
+        const layer = document.getElementById("partyLayer");
+        if (layer) layer.classList.toggle("hidden", !isPartyActive);
+        if (!isPartyActive) {
+          isStrobeActive = false;
+          document.body.classList.remove("party-strobe");
+        }
+        syncAdminModalUI();
+        showToast(isPartyActive ? "Вечеринка запущена" : "Вечеринка остановлена");
+      }
+
+      function renderChrome() {
+        initBrandIcon(false); updateMessageBadges();
+        const badge = document.getElementById("modeBadge"); const editorBtn = document.getElementById("editorBtn"); const codeInput = document.getElementById("editorCodeInput");
+        if (badge && editorBtn) {
+          if (state.isEditor) {
+            badge.textContent = "Редактор"; badge.classList.add("is-editor"); editorBtn.textContent = "Выйти";
+            if (codeInput) codeInput.classList.add("hidden");
+          } else {
+            badge.textContent = "Просмотр"; badge.classList.remove("is-editor"); editorBtn.textContent = "Войти";
+            if (codeInput) codeInput.classList.remove("hidden");
+          }
+        }
+        const lessonPanel = document.getElementById("lessonEditorPanel"); const newsPanel = document.getElementById("newsEditorPanel");
+        if (lessonPanel) lessonPanel.classList.toggle("hidden", !state.isEditor);
+        if (newsPanel) newsPanel.classList.toggle("hidden", !state.isEditor);
+        syncAdminModalUI();
+        applyUiPrefs(); renderStatsSummary(); applyActiveTabUI(state.activeTab);
+      }
+
+      function render() {
+        renderChrome(); renderDays(); renderSchedule(); renderAnnouncements(); renderNotifications();
+      }
+
+      function bindEvents() {
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeLightbox();
+            const adminModal = document.getElementById("adminPanelModal");
+            if (adminModal && !adminModal.classList.contains("hidden")) adminModal.classList.add("hidden");
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (uiPrefs.snow) rebuildSnowfall();
+        });
+
+        document.addEventListener("pointerdown", function () {
+          if (hasAutoAskedPermission) return; hasAutoAskedPermission = true;
+          if ("Notification" in window && Notification.permission === "default") requestNotificationsPermissionAndSetup(false);
+        }, { passive: true });
+
+        if (liveChannel) {
+          liveChannel.onmessage = function (ev) {
+            const msg = ev && ev.data; if (!msg || typeof msg !== "object") return;
+            if (msg.type === "OPEN_NOTIFICATIONS") switchTab("notifications");
+          };
+        }
+
+        const adminPanelBtn = document.getElementById("adminPanelBtn");
+        const adminPanelModal = document.getElementById("adminPanelModal");
+        const closeAdminPanelBtn = document.getElementById("closeAdminPanelBtn");
+        const adminModalCodeInput = document.getElementById("adminModalCodeInput");
+        const adminModalUnlockBtn = document.getElementById("adminModalUnlockBtn");
+
+        if (adminPanelBtn && adminPanelModal) {
+          adminPanelBtn.onclick = function () {
+            vibratePattern(12);
+            syncAdminModalUI();
+            adminPanelModal.classList.remove("hidden");
+            if (!state.isEditor && adminModalCodeInput) adminModalCodeInput.focus();
+          };
+        }
+        if (closeAdminPanelBtn && adminPanelModal) {
+          closeAdminPanelBtn.onclick = function () { adminPanelModal.classList.add("hidden"); };
+        }
+        if (adminPanelModal) {
+          adminPanelModal.onclick = function (e) { if (e.target === adminPanelModal) adminPanelModal.classList.add("hidden"); };
+        }
+
+        function unlockAdminFromModal() {
+          const val = adminModalCodeInput ? adminModalCodeInput.value.trim() : "";
+          if (val === EDITOR_CODE) {
+            vibratePattern([15, 25, 15]);
+            state.isEditor = true;
+            if (adminModalCodeInput) adminModalCodeInput.value = "";
+            const headerCode = document.getElementById("editorCodeInput");
+            if (headerCode) headerCode.value = "";
+            render();
+            showToast("Режим редактора включён");
+          } else {
+            vibratePattern([40, 30, 40]);
+            showToast("Неверный код редактора");
+          }
+        }
+        if (adminModalUnlockBtn) adminModalUnlockBtn.onclick = unlockAdminFromModal;
+        if (adminModalCodeInput) {
+          adminModalCodeInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); unlockAdminFromModal(); } });
+        }
+
+        const togglePartyBtn = document.getElementById("togglePartyBtn");
+        if (togglePartyBtn) {
+          togglePartyBtn.onclick = function () { vibratePattern([18, 30, 18]); setPartyMode(!isPartyActive); };
+        }
+        const toggleStrobeBtn = document.getElementById("toggleStrobeBtn");
+        if (toggleStrobeBtn) {
+          toggleStrobeBtn.onclick = function () {
+            if (!isPartyActive) setPartyMode(true);
+            isStrobeActive = !isStrobeActive;
+            document.body.classList.toggle("party-strobe", isStrobeActive);
+            syncAdminModalUI();
+            showToast(isStrobeActive ? "Стробоскоп включён" : "Стробоскоп выключен");
+          };
+        }
+        const partyPulseBtn = document.getElementById("partyPulseBtn");
+        if (partyPulseBtn) {
+          partyPulseBtn.onclick = function () {
+            vibratePattern([20, 40, 20, 40, 20]);
+            playNotifChime();
+            showToast("Импульс отправлен");
+          };
+        }
+        const clearBannersBtn = document.getElementById("clearBannersBtn");
+        if (clearBannersBtn) {
+          clearBannersBtn.onclick = function () {
+            const stack = document.getElementById("pushBannerStack");
+            if (stack) stack.innerHTML = "";
+            const toast = document.getElementById("toastBanner");
+            if (toast) toast.classList.add("hidden");
+            showToast("Баннеры скрыты");
+          };
+        }
+
+        const reloadPageBtn = document.getElementById("reloadPageBtn");
+        if (reloadPageBtn) reloadPageBtn.onclick = function () { vibratePattern(14); writeLocalBackup(JSON.stringify(getSerializableState())); window.location.reload(); };
+
+        document.querySelectorAll("[data-subj-preset]").forEach(function (btn) {
+          btn.onclick = function () { const el = document.getElementById("subjInput"); if (!el) return; vibratePattern(10); el.value = btn.getAttribute("data-subj-preset") || ""; el.focus(); };
+        });
+        document.querySelectorAll("[data-note-preset]").forEach(function (btn) {
+          btn.onclick = function () { const el = document.getElementById("hwNoteInput"); if (!el) return; vibratePattern(10); el.value = btn.getAttribute("data-note-preset") || ""; el.focus(); };
+        });
+
+        const clearLessonFormBtn = document.getElementById("clearLessonFormBtn");
+        if (clearLessonFormBtn) {
+          clearLessonFormBtn.onclick = function () {
+            vibratePattern(10); ["subjInput", "hwNoteInput", "hwInput"].forEach(function (id) { const el = document.getElementById(id); if (el) el.value = ""; });
+            const impEl = document.getElementById("hwImportantInput"); if (impEl) impEl.checked = false;
+            draftHwPhotos = []; updateHwPhotoPreview(); showToast("Форма очищена");
+          };
+        }
+
+        const pickDraftPhotoBtn = document.getElementById("pickDraftPhotoBtn");
+        if (pickDraftPhotoBtn) {
+          pickDraftPhotoBtn.onclick = function () {
+            if (draftHwPhotos.length >= MAX_HW_PHOTOS) {
+              showToast("Уже выбрано максимум " + MAX_HW_PHOTOS + " фото");
+              return;
+            }
+            triggerPhotoPicker(null);
+          };
+        }
+
+        const themeChipsBox = document.getElementById("themeChipsBox");
+        if (themeChipsBox) {
+          themeChipsBox.addEventListener("click", function (e) {
+            const btn = e.target && e.target.closest ? e.target.closest("[data-theme-choice]") : null; if (!btn) return;
+            const chosen = btn.getAttribute("data-theme-choice"); if (!chosen) return;
+            vibratePattern(12); applyTheme(chosen); try { btn.blur(); } catch (err) {} showToast("Тема обновлена");
+          });
+        }
+
+        const nySnowChipsBox = document.getElementById("nySnowChipsBox");
+        if (nySnowChipsBox) {
+          nySnowChipsBox.addEventListener("click", function (e) {
+            const btn = e.target && e.target.closest ? e.target.closest("[data-snow-level]") : null; if (!btn) return;
+            const lvl = btn.getAttribute("data-snow-level"); if (!lvl) return;
+            vibratePattern(12); uiPrefs.snowLevel = lvl; saveUiPrefs(); applyUiPrefs(); rebuildSnowfall(); try { btn.blur(); } catch (err) {} showToast("Снегопад обновлён");
+          });
+        }
+
+        const prefNewYearAll = document.getElementById("prefNewYearAll");
+        if (prefNewYearAll) {
+          prefNewYearAll.onchange = function () {
+            vibratePattern(14); const enabled = Boolean(prefNewYearAll.checked);
+            uiPrefs.snow = enabled; uiPrefs.garland = enabled; uiPrefs.nyDecor = enabled; uiPrefs.nyThemeText = enabled;
+            saveUiPrefs(); applyUiPrefs(); if (enabled) rebuildSnowfall(); renderStatsSummary(); initBrandIcon(true);
+            showToast(enabled ? "Новогодний режим включён" : "Всё новогоднее отключено");
+          };
+        }
+
+        [["nyPrefSnow", "snow"], ["nyPrefGarland", "garland"], ["nyPrefDecor", "nyDecor"], ["nyPrefThemeText", "nyThemeText"]].forEach(function (pair) {
+          const el = document.getElementById(pair[0]);
+          if (el) el.onchange = function () {
+            vibratePattern(10); uiPrefs[pair[1]] = Boolean(el.checked); saveUiPrefs(); applyUiPrefs();
+            if (pair[1] === "snow" && uiPrefs.snow) rebuildSnowfall(); if (pair[1] === "nyThemeText") renderStatsSummary();
+            initBrandIcon(true);
+          };
+        });
+
+        [["prefCompact", "compactCards"], ["prefShowNumbers", "showLessonNumbers"], ["prefShowHints", "showPhotoHints"]].forEach(function (item) {
+          const el = document.getElementById(item[0]);
+          if (el) el.onchange = function () { vibratePattern(10); uiPrefs[item[1]] = Boolean(el.checked); saveUiPrefs(); applyUiPrefs(); renderSchedule(); };
+        });
+
+        const clearLocalCacheBtn = document.getElementById("clearLocalCacheBtn");
+        if (clearLocalCacheBtn) clearLocalCacheBtn.onclick = function () {
+          vibratePattern([12, 20, 12]); memoryFallbackState = "";
+          try { window.localStorage.removeItem(STORAGE_KEY); LEGACY_STORAGE_KEYS.forEach(function (k) { window.localStorage.removeItem(k); }); } catch (err) {}
+          showToast("Локальный кэш очищен");
+        };
+
+        const resetPrefsBtn = document.getElementById("resetPrefsBtn");
+        if (resetPrefsBtn) resetPrefsBtn.onclick = function () {
+          vibratePattern([12, 20, 12]);
+          uiPrefs = { theme: detectDeviceGlassTheme(), snow: true, garland: true, nyDecor: true, nyThemeText: true, snowLevel: "normal", compactCards: false, showLessonNumbers: true, showPhotoHints: true };
+          notifPrefs = { announcements: true, pinned: true };
+          saveUiPrefs(); saveNotifPrefs(); applyUiPrefs(); syncNotifPrefsUI(); rebuildSnowfall(); initBrandIcon(true); render(); showToast("Настройки сброшены");
+        };
+
+        const newsInput = document.getElementById("newsInput"); const newsCharCount = document.getElementById("newsCharCount");
+        if (newsInput && newsCharCount) newsInput.addEventListener("input", function () { newsCharCount.textContent = (newsInput.value || "").length + " символов"; });
+
+        [["prefAnnouncements", "announcements"], ["prefPinned", "pinned"]].forEach(function (pair) {
+          const el = document.getElementById(pair[0]);
+          if (el) el.onchange = function () { vibratePattern(10); notifPrefs[pair[1]] = Boolean(el.checked); saveNotifPrefs(); renderNotifications(); };
+        });
+
+        const testNotifBtn = document.getElementById("testNotifBtn");
+        if (testNotifBtn) testNotifBtn.onclick = function () {
+          const cls = getClassState();
+          const entry = { id: "n_test_" + Date.now(), type: "announcements", text: "Тестовое уведомление (7Б): " + formatOmskTime() + " Омск" };
+          seenNotifIds.add(entry.id); saveSeenNotifs(); cls.notifications.unshift(entry); cls.notifications = cls.notifications.slice(0, 50);
+          unreadNotifCount += 1;
+          if ("Notification" in window && Notification.permission === "default") {
+            requestNotificationsPermissionAndSetup(false).then(function () { triggerSystemNotification("7Б класс · Омск", entry.text); });
+          } else triggerSystemNotification("7Б класс · Омск", entry.text);
+          saveState(false); renderNotifications(); updateMessageBadges();
+        };
+
+        const checkNotifNowBtn = document.getElementById("checkNotifNowBtn");
+        if (checkNotifNowBtn) checkNotifNowBtn.onclick = function () { vibratePattern(12); startLiveStream(); pullFromCloud(false); renderNotifications(); showToast("Live-синхронизация запущена"); };
+
+        const closeLightboxBtn = document.getElementById("closeLightboxBtn");
+        if (closeLightboxBtn) closeLightboxBtn.onclick = closeLightbox;
+
+        const lightboxEl = document.getElementById("photoLightbox");
+        if (lightboxEl) lightboxEl.onclick = function (e) { if (e.target === lightboxEl) closeLightbox(); };
+
+        const editorBtn = document.getElementById("editorBtn"); const editorCodeInput = document.getElementById("editorCodeInput");
+
+        function toggleEditorByCode() {
+          if (state.isEditor) {
+            vibratePattern(16); state.isEditor = false; draftHwPhotos = []; pendingLessonIdForPhoto = null; activeLessonEdit = null; activeNewsEditId = null;
+            updateHwPhotoPreview(); if (editorCodeInput) editorCodeInput.value = ""; render();
+            if (hasPendingCloudWrite) flushCloudQueue(); return;
+          }
+          const entered = editorCodeInput ? editorCodeInput.value.trim() : "";
+          if (entered === EDITOR_CODE) {
+            vibratePattern([15, 25, 15]); state.isEditor = true; if (editorCodeInput) editorCodeInput.value = ""; render(); showToast("Режим редактора включён");
+          } else { vibratePattern([40, 30, 40]); showToast("Неверный код редактора"); }
+        }
+
+        if (editorBtn) editorBtn.onclick = toggleEditorByCode;
+        if (editorCodeInput) editorCodeInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); toggleEditorByCode(); } });
+
+        const hwPhotoInput = document.getElementById("hwPhotoInput");
+        if (hwPhotoInput) {
+          function handlePhotoInputChange() {
+            const files = hwPhotoInput.files;
+            const targetLessonId = pendingLessonIdForPhoto;
+            pendingLessonIdForPhoto = null;
+            if (!files || !files.length) return;
+
+            if (targetLessonId) {
+              const lessons = getClassState().days[state.currentDay] || [];
+              const targetLesson = lessons.find(function (l) { return l.id === targetLessonId; });
+              if (!targetLesson) return;
+              const currentPhotos = getLessonPhotos(targetLesson);
+              compressImageFilesBatch(files, currentPhotos.length)
+                .then(function (addedUrls) {
+                  vibratePattern(15);
+                  targetLesson.hwPhotos = currentPhotos.concat(addedUrls).slice(0, MAX_HW_PHOTOS);
+                  resetLessonCompletion(state.currentDay, targetLesson.id);
+                  saveState(false);
+                  render();
+                  showToast("Добавлено фото: " + addedUrls.length + " (всего " + targetLesson.hwPhotos.length + "/" + MAX_HW_PHOTOS + ")");
+                })
+                .catch(function (err) { showToast(err && err.message ? err.message : "Не удалось обработать фото."); });
+            } else {
+              compressImageFilesBatch(files, draftHwPhotos.length)
+                .then(function (addedUrls) {
+                  vibratePattern(15);
+                  draftHwPhotos = draftHwPhotos.concat(addedUrls).slice(0, MAX_HW_PHOTOS);
+                  updateHwPhotoPreview();
+                  showToast("Прикреплено фото: " + draftHwPhotos.length + "/" + MAX_HW_PHOTOS);
+                })
+                .catch(function (err) { showToast(err && err.message ? err.message : "Не удалось обработать фото."); });
+            }
+          }
+          hwPhotoInput.onchange = handlePhotoInputChange;
+          hwPhotoInput.addEventListener("input", handlePhotoInputChange);
+        }
+
+        const clearHwPhotoBtn = document.getElementById("clearHwPhotoBtn");
+        if (clearHwPhotoBtn) clearHwPhotoBtn.onclick = function () { vibratePattern(12); draftHwPhotos = []; updateHwPhotoPreview(); showToast("Фото убраны"); };
+
+        const addLessonBtn = document.getElementById("addLessonBtn");
+        if (addLessonBtn) addLessonBtn.onclick = function () {
+          if (!state.isEditor) return;
+          const subjectEl = document.getElementById("subjInput"); const noteEl = document.getElementById("hwNoteInput"); const hwEl = document.getElementById("hwInput"); const impEl = document.getElementById("hwImportantInput");
+          const subject = subjectEl ? subjectEl.value.trim() : ""; if (!subject) { showToast("Укажите предмет"); if (subjectEl) subjectEl.focus(); return; }
+          const hwVal = hwEl ? hwEl.value.trim() : ""; const noteVal = noteEl ? noteEl.value.trim() : ""; const isImpVal = Boolean(impEl && impEl.checked);
+          vibratePattern([14, 24, 14]); const cls = getClassState();
+          const newLessonId = "l_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+          resetLessonCompletion(state.currentDay, newLessonId);
+          cls.days[state.currentDay].push({
+            id: newLessonId,
+            subject: subject,
+            hw: hwVal,
+            hwNote: noteVal,
+            hwPhotos: sanitizePhotosList(draftHwPhotos),
+            important: isImpVal
+          });
+          if (subjectEl) subjectEl.value = ""; if (noteEl) noteEl.value = ""; if (hwEl) hwEl.value = ""; if (impEl) impEl.checked = false;
+          draftHwPhotos = []; updateHwPhotoPreview();
+          saveState(false); render(); showToast("Урок добавлен");
+        };
+
+        const addNewsBtn = document.getElementById("addNewsBtn");
+        if (addNewsBtn) addNewsBtn.onclick = function () {
+          if (!state.isEditor) return;
+          const input = document.getElementById("newsInput"); const text = input ? input.value.trim() : "";
+          if (!text) { showToast("Введите текст объявления"); if (input) input.focus(); return; }
+          vibratePattern([16, 26, 20]); const cls = getClassState();
+          const newId = "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5);
+          cls.announcements.unshift({ id: newId, text: text, date: formatOmskDate() + " · Омск", pinned: false });
+          if (input) { input.value = ""; if (newsCharCount) newsCharCount.textContent = "0 символов"; }
+          recordAnnouncementNotification(text, newId, true); saveState(false); render(); showToast("Объявление опубликовано");
+        };
+
+        const pushPermBtn = document.getElementById("pushPermBtn");
+        if (pushPermBtn) pushPermBtn.onclick = function () { vibratePattern(14); requestNotificationsPermissionAndSetup(true); };
+
+        const clearNotifBtn = document.getElementById("clearNotifBtn");
+        if (clearNotifBtn) clearNotifBtn.onclick = function () {
+          vibratePattern([14, 30, 14]); getClassState().notifications = []; unreadNotifCount = 0;
+          updateMessageBadges(); saveState(false); renderNotifications(); showToast("Уведомления очищены");
+        };
+
+        const exportBtn = document.getElementById("exportBtn");
+        if (exportBtn) exportBtn.onclick = function () {
+          vibratePattern(16);
+          const blob = new Blob([JSON.stringify(getSerializableState(), null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = "dz-7b.json"; a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500); showToast("Копия сохранена");
+        };
+
+        const importFile = document.getElementById("importFile");
+        if (importFile) importFile.onchange = function (e) {
+          const file = e.target.files && e.target.files[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const imported = parseStateString(ev.target.result);
+            if (imported) {
+              vibratePattern([16, 24, 16]); state = imported; state.currentClass = ACTIVE_CLASS; state.activeTab = "schedule";
+              activeLessonEdit = null; activeNewsEditId = null;
+              enforceDayRollover(); markCurrentAnnouncementsSeen(); markCurrentNotificationsSeen(); saveState(false); render(); showToast("Копия загружена");
+            } else { vibratePattern([40, 30, 40]); showToast("Файл не подошёл"); }
+          };
+          reader.readAsText(file); e.target.value = "";
+        };
+
+        const syncNowBtn = document.getElementById("syncNowBtn");
+        if (syncNowBtn) syncNowBtn.onclick = function () { vibratePattern(14); setSaveBadge("Live · Сверяем..."); startLiveStream(); pullFromCloud(false); showToast("Обновление из облака"); };
+
+        function flushBeforeUnload() {
+          const serialized = JSON.stringify(getSerializableState());
+          writeLocalBackup(serialized);
+          if (hasPendingCloudWrite && navigator.sendBeacon) {
+            try { navigator.sendBeacon(DB_URL, new Blob([serialized], { type: "application/json" })); } catch (err) {}
+          }
+        }
+
+        window.addEventListener("pagehide", function () { flushBeforeUnload(); pullFromCloud(false); });
+        window.addEventListener("beforeunload", flushBeforeUnload);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) { flushBeforeUnload(); startBackgroundSyncLoop(); }
+          else {
+            if (enforceDayRollover()) { saveState(false); render(); }
+            if (!isLiveStreamConnected) startLiveStream();
+            startBackgroundSyncLoop(); pullFromCloud(false);
+          }
+        });
+      }
+
+      splashSafetyTimer = setTimeout(dismissSplashScreen, 850);
+
+      try {
+        initZoomLock(); loadUiPrefs(); initBrandIcon(true); loadNotifPrefs(); loadSeenAnnouncements(); loadSeenNotifs();
+        initGarland(); rebuildSnowfall(); initTabControls(); loadLocalState();
+        state.currentClass = ACTIVE_CLASS; state.activeTab = "schedule";
+        render(); bindEvents(); registerServiceWorkerIfPossible();
+        updateOmskCountdownUI(); setInterval(updateOmskCountdownUI, 1000);
+        setTimeout(dismissSplashScreen, 700);
+        pullFromCloud(true); startLiveStream(); startBackgroundSyncLoop();
+      } catch (err) { showFatalError(err && err.message ? err.message : String(err)); }
+    })();
+  </script>
+</body>
+</html>
